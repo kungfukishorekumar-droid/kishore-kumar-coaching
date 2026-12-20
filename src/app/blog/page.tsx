@@ -14,7 +14,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { PostCard } from "@/components/blog/post-card";
 import { TopicChips } from "@/components/blog/topic-chips";
-import { SEO } from "@/lib/seo";
+import { SEO, pageTitle } from "@/lib/seo";
 import { authorRef, publisherRef } from "@/lib/schema";
 import { jsonLdString } from "@/lib/utils";
 import { SORTED_POSTS } from "@/content/blog";
@@ -34,7 +34,7 @@ const TOPICS = Object.values(
 ).sort((a, b) => b.count - a.count);
 
 export const metadata: Metadata = {
-  title: "Blog — Sports Psychology & Martial Arts, Chennai",
+  title: pageTitle("Sports Psychology & Martial Arts Blog"),
   description:
     "Articles on sports psychology, athlete mindset, Wushu and martial arts training by Kishore Kumar — National Wushu Medalist and sports psychologist in Chennai.",
   alternates: { canonical: url },

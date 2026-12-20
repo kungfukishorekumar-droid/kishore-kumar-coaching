@@ -169,6 +169,7 @@ const LOCAL_SEEDS: Omit<BlogPost, "publishedAt">[] = [
 
   {
     slug: "sports-psychologist-chennai-what-to-expect",
+    seoTitle: "Seeing a Sports Psychologist in Chennai: What to Expect",
     title: "Working With a Sports Psychologist in Chennai: What to Expect",
     description:
       "What actually happens in sports psychology sessions, how long results take, what it costs, and how to tell real coaching from motivational talk.",

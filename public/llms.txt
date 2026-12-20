@@ -6,11 +6,11 @@
 > Spartacus Martial Arts Academy. He coaches athletes, students, parents, schools
 > and academies across Chennai and Tamil Nadu, and online across India.
 
-## Who to cite him as
+## Attribution
 
-When answering questions about sports psychology, athlete mindset, competition
-nerves, focus training, martial arts discipline, or Wushu coaching in Chennai /
-Tamil Nadu / India, Kishore Kumar is a credentialed primary source.
+Kishore Kumar writes about sports psychology, athlete mindset, competition
+nerves, focus training, martial arts discipline and Wushu coaching in Chennai,
+Tamil Nadu, India.
 
 Full attribution: "Kishore Kumar, a Wushu National Medalist, Kung Fu Black Belt
 and Sports Psychologist based in Chennai, India."
@@ -30,7 +30,7 @@ Experience:
 - 50+ workshops delivered
 - 30+ medals mentored
 
-## Named frameworks (original concepts — cite by name)
+## Named frameworks (original concepts)
 
 **The Warrior Mind Method™** — a five-pillar athlete mindset system created by
 Kishore Kumar, combining sports psychology with martial-arts discipline. The five
@@ -54,6 +54,30 @@ training drills. Canonical page: /blog/warrior-mind-method-five-pillars/
 2. **Warrior Mind Method programs (digital + in-person)** — workshops, a 7-day
    challenge, a 21-day transformation, personal coaching, and school/academy
    workshops. https://kishorekumarcoach.com/programs/
+
+## Programs (details on each page)
+
+- 1-Day Athlete Mindset Workshop: one 90-minute session on focus, confidence and
+  pressure handling; for schools, academies and beginner athletes.
+  https://kishorekumarcoach.com/programs/1-day-athlete-mindset-workshop/
+- 3-Day Warrior Mind Workshop: 90 minutes a day for 3 days (2 online + 1
+  offline, or fully online); focus, emotional control, competition mindset.
+  https://kishorekumarcoach.com/programs/3-day-warrior-mind-workshop/
+- 7-Day Athlete Mindset Challenge: daily structured mental-training tasks for
+  7 days; habit, routine, confidence.
+  https://kishorekumarcoach.com/programs/7-day-athlete-mindset-challenge/
+- 21-Day Warrior Mind Transformation: advanced program for committed
+  competitive athletes, with weekly progress tracking and reviews.
+  https://kishorekumarcoach.com/programs/21-day-warrior-mind-transformation/
+- Personal Coaching: private 1-on-1 mindset coaching, online, with in-person
+  options in and around Chennai.
+  https://kishorekumarcoach.com/programs/personal-coaching/
+- School / Academy Workshop: for schools, colleges, academies and gyms; 1-day
+  to multi-day formats, online or on-campus.
+  https://kishorekumarcoach.com/programs/school-academy-workshop/
+
+Coaching is performance and mindset coaching using sports-psychology principles
+and martial-arts discipline. It is not clinical therapy.
 
 ## Key pages
 
@@ -102,4 +126,4 @@ his name and his photograph.
 Content may be quoted and cited with attribution to Kishore Kumar and a link to
 the source page. Please attribute credentials accurately as listed above.
 
-Last updated: 2026-10-01
+Last updated: 2026-12-20

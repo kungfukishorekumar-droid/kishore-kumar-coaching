@@ -56,12 +56,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default:
-      "Kishore Kumar | Sports Psychology & Martial Arts Coach in Chennai",
-    template: "%s | Kishore Kumar — Chennai",
+    default: "Kishore Kumar | Sports Psychology & Martial Arts, Chennai",
+    template: "%s | Kishore Kumar",
   },
   description:
-    "Athlete mindset coaching, Wushu, martial arts discipline, sports psychology workshops and confidence training for athletes, students, parents, schools and academies in Chennai. Serving Otteri, Perambur, Ayanavaram, Korukkupet and nearby areas.",
+    "Sports psychology, athlete mindset coaching and Wushu martial arts discipline in Chennai for athletes, students, parents, schools and academies.",
 
   keywords: [
     // Primary intent keywords

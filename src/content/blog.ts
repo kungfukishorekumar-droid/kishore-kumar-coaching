@@ -40,6 +40,8 @@ export type BlogSection = {
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter <title> for search results (≤60 chars) when `title` is too long. The on-page headline stays `title`. */
+  seoTitle?: string;
   /** Meta description — kept under ~155 chars so it isn't truncated. */
   description: string;
   excerpt: string;
@@ -76,6 +78,7 @@ export const BLOG_CATEGORIES = [
 export const POSTS: BlogPost[] = [
   {
     slug: "who-is-kishore-kumar-sports-psychologist-chennai",
+    seoTitle: "Who Is Kishore Kumar? Sports Psychologist, Chennai",
     title:
       "Who Is Kishore Kumar? Chennai's Sports Psychologist & National Wushu Medalist",
     description:
@@ -219,6 +222,7 @@ export const POSTS: BlogPost[] = [
 
   {
     slug: "warrior-mind-method-five-pillars",
+    seoTitle: "The Warrior Mind Method™: Five Pillars Explained",
     title: "The Warrior Mind Method™: Kishore Kumar's Five-Pillar Framework",
     description:
       "Focus, Fire, Flow, Forge and Fight — the five pillars of the Warrior Mind Method™, the athlete mindset system created by Kishore Kumar in Chennai.",
@@ -406,6 +410,7 @@ export const POSTS: BlogPost[] = [
 
   {
     slug: "competition-anxiety-athletes-chennai",
+    seoTitle: "Competition Anxiety: The Week, Night and Hour Before",
     title: "Competition Anxiety: What To Do the Week, Night and Hour Before",
     description:
       "A practical timeline for managing competition nerves — what to do in the final week, the night before, and the hour before you compete.",
@@ -654,6 +659,7 @@ export const POSTS: BlogPost[] = [
 
   {
     slug: "confidence-training-for-athletes",
+    seoTitle: "Confidence Training for Athletes: Evidence, Not Hype",
     title: "Confidence Training for Athletes: Building It on Evidence, Not Hype",
     description:
       "Real athletic confidence is built from evidence, not positive thinking. A practical method for building durable confidence before competition.",
@@ -714,6 +720,7 @@ export const POSTS: BlogPost[] = [
  */
 POSTS.push({
   slug: "spartacus-martial-arts-academy-chennai",
+  seoTitle: "Spartacus Martial Arts Academy Chennai: Wushu to Boxing",
   title:
     "Spartacus Martial Arts Academy Chennai: Wushu, Kung Fu, Karate, Judo & Boxing",
   description:

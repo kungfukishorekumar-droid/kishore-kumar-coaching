@@ -19,6 +19,7 @@ const HUB = "/blog/warrior-mind-method-five-pillars/";
 const METHOD_SEEDS: Omit<BlogPost, "publishedAt">[] = [
   {
     slug: "warrior-mind-focus-attention-control-athletes",
+    seoTitle: "Focus: Attention Control for Athletes (Warrior Mind 1)",
     title: "Focus: Training Attention Control — Warrior Mind Method Pillar 1",
     description:
       "Focus is a trainable skill, not a personality trait. The first pillar of the Warrior Mind Method™ — what attention control is and the drills that build it.",
@@ -85,6 +86,7 @@ const METHOD_SEEDS: Omit<BlogPost, "publishedAt">[] = [
 
   {
     slug: "warrior-mind-fire-motivation-confidence-athletes",
+    seoTitle: "Fire: Durable Motivation for Athletes (Warrior Mind 2)",
     title: "Fire: Building Durable Motivation — Warrior Mind Method Pillar 2",
     description:
       "Hype is borrowed energy that runs out. The second pillar of the Warrior Mind Method™ — building motivation and confidence that survive a bad season.",
@@ -151,6 +153,7 @@ const METHOD_SEEDS: Omit<BlogPost, "publishedAt">[] = [
 
   {
     slug: "warrior-mind-flow-calm-execution-under-pressure",
+    seoTitle: "Flow: Calm Execution Under Pressure (Warrior Mind 3)",
     title: "Flow: Calm Execution Under Pressure — Warrior Mind Method Pillar 3",
     description:
       "Flow is more reliable than athletes assume. The third pillar of the Warrior Mind Method™ — the conditions that produce it and how to rehearse them.",
@@ -281,6 +284,7 @@ const METHOD_SEEDS: Omit<BlogPost, "publishedAt">[] = [
 
   {
     slug: "warrior-mind-fight-pressure-comeback-mindset",
+    seoTitle: "Fight: Pressure and the Comeback (Warrior Mind 5)",
     title: "Fight: Pressure and the Comeback Response — Warrior Mind Method Pillar 5",
     description:
       "What happens after it goes wrong. The fifth pillar of the Warrior Mind Method™ — training mistake recovery and competition courage.",

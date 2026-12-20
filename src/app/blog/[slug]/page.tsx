@@ -19,7 +19,7 @@ import { Toc, type TocItem } from "@/components/blog/toc";
 import { topicSlug } from "@/content/topics";
 import { Button } from "@/components/ui/button";
 import { LeadCta } from "@/components/shared/lead-gate";
-import { SEO } from "@/lib/seo";
+import { SEO, pageTitle } from "@/lib/seo";
 import { authorRef, publisherRef } from "@/lib/schema";
 import { jsonLdString } from "@/lib/utils";
 import { POSTS, SORTED_POSTS, getPost } from "@/content/blog";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const url = `${SEO.siteUrl}/blog/${post.slug}/`;
   return {
-    title: post.title,
+    title: pageTitle(post.seoTitle ?? post.title),
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: SEO.founder, url: `${SEO.siteUrl}/about/` }],

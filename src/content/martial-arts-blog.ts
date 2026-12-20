@@ -292,6 +292,7 @@ const MA_SEEDS: Omit<BlogPost, "publishedAt">[] = [
 
   {
     slug: "martial-arts-self-defence-realistic-expectations",
+    seoTitle: "Martial Arts for Self-Defence: Realistic Expectations",
     title: "Martial Arts and Self-Defence: What It Actually Prepares You For",
     description:
       "An honest account of what martial arts training does and doesn't give you for real-world self-defence, and what matters most.",

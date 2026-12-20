@@ -15,8 +15,8 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { RailMeta, RailScope } from "@/components/ui/rail";
 import { ProgramCard } from "@/components/programs/program-card";
-import { PROGRAMS, getProgram, SITE } from "@/lib/site";
-import { SEO } from "@/lib/seo";
+import { FAQS, PROGRAMS, getProgram, SITE } from "@/lib/site";
+import { SEO, pageTitle } from "@/lib/seo";
 import { authorRef, publisherRef } from "@/lib/schema";
 import { jsonLdString } from "@/lib/utils";
 
@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   const url = `${SEO.siteUrl}/programs/${p.slug}/`;
   return {
-    title: `${p.name} in Chennai`,
-    description: p.description,
+    title: pageTitle(`${p.name}, Chennai`),
+    description: p.seoDescription,
     alternates: { canonical: url },
     openGraph: {
       images: shareImages(`programs/${p.slug}`).og,
@@ -66,6 +66,18 @@ export default async function ProgramPage({ params }: Params) {
   // A `wa` CTA is no longer a link — it opens the lead gate — so this is only
   // the destination for the scroll-type CTA that remains.
   const primaryHref = "/#lead";
+
+  // Program Q&A: the program's own facts, then two site-wide answers that hold
+  // for every program. Shown on the page and marked up as the same FAQPage.
+  const notTherapy = FAQS.find((f) => f.q === "Is this therapy?");
+  const faqs = [
+    ...program.faqs,
+    {
+      q: `How do I book the ${program.name}?`,
+      a: "Use the “Book on WhatsApp” button on this page to send your enquiry to Kishore Kumar.",
+    },
+    ...(notTherapy ? [notTherapy] : []),
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -110,6 +122,15 @@ export default async function ProgramPage({ params }: Params) {
             },
           },
         },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SEO.siteUrl}/programs/${program.slug}/#faq`,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -305,6 +326,27 @@ export default async function ProgramPage({ params }: Params) {
                 </Link>
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        {/* Q&A — visible, and the same pairs as the FAQPage structured data */}
+        <section id="faq" className="relative py-12" aria-labelledby="program-faq-heading">
+          <div className="container max-w-3xl">
+            <h2 id="program-faq-heading" className="mb-6 font-display text-xl font-bold uppercase">
+              {program.name}: questions answered
+            </h2>
+            <RevealGroup className="space-y-3" stagger={0.05}>
+              {faqs.map((f) => (
+                <Reveal key={f.q} variant="rise">
+                  <details className="faq-item rounded-2xl glass">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center px-5 py-3 font-semibold text-foreground marker:hidden">
+                      <h3 className="text-base">{f.q}</h3>
+                    </summary>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-foreground/70">{f.a}</p>
+                  </details>
+                </Reveal>
+              ))}
+            </RevealGroup>
           </div>
         </section>
 

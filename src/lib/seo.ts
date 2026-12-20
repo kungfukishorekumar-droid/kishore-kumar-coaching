@@ -132,3 +132,16 @@ export const SEO = {
     url: "https://www.youtube.com/@KishoreKumarSportsPsychologist",
   },
 };
+
+/**
+ * Page <title> that fits search results. Google shows roughly 60 characters,
+ * so the brand suffix is added only when the whole title still fits; a longer
+ * page title is used on its own rather than being cut off mid-word.
+ * Returns an `absolute` title so the layout template isn't applied on top.
+ */
+export const TITLE_SUFFIX = " | Kishore Kumar";
+export const TITLE_MAX = 60;
+export function pageTitle(base: string): { absolute: string } {
+  const withBrand = base + TITLE_SUFFIX;
+  return { absolute: withBrand.length <= TITLE_MAX ? withBrand : base };
+}

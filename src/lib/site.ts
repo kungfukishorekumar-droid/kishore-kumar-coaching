@@ -140,6 +140,10 @@ export type Program = {
   focus: string;
   /** 1–2 sentence SEO/AEO description for the dedicated program page */
   description: string;
+  /** Meta description (≤155 chars) for search results; `description` stays the on-page text. */
+  seoDescription: string;
+  /** Program-specific Q&A — shown on the program page and marked up as FAQPage. Facts stated elsewhere on the site only. */
+  faqs: { q: string; a: string }[];
   features: string[];
   featured?: boolean;
   cta: ProgramCTA;
@@ -159,6 +163,13 @@ export const PROGRAMS: Program[] = [
     focus: "Discipline, confidence & pressure handling",
     description:
       "A single high-impact 90-minute sports-psychology session in Chennai that gives athletes and students practical focus, confidence and pressure-handling tools — the perfect first taste of the Warrior Mind Method™.",
+    seoDescription:
+      "A 90-minute sports-psychology workshop in Chennai giving athletes and students practical focus, confidence and pressure-handling tools.",
+    faqs: [
+      { q: "How long is the 1-Day Athlete Mindset Workshop?", a: "It is a single 90-minute session." },
+      { q: "Who is the 1-Day Athlete Mindset Workshop for?", a: "Schools, academies and beginner athletes. It is designed as a first taste of the Warrior Mind Method™, so no previous mental training is needed." },
+      { q: "What do athletes learn in the 1-Day workshop?", a: "Practical focus, confidence and pressure-handling tools, built around discipline, confidence and handling pressure in competition." },
+    ],
     features: [
       "Single high-impact 90-minute session",
       "Practical focus & confidence drills",
@@ -174,6 +185,13 @@ export const PROGRAMS: Program[] = [
     focus: "Focus training, emotional control & competition mindset",
     description:
       "A 3-day deep dive (2 days online + 1 day offline, or fully online) where athletes train focus, emotional control and a real competition mindset — 90 minutes a day of structured mental training you keep for every event.",
+    seoDescription:
+      "Three days of 90-minute mental training (online, or 2 online + 1 offline) on focus, emotional control and a real competition mindset.",
+    faqs: [
+      { q: "How is the 3-Day Warrior Mind Workshop delivered?", a: "Over three days, 90 minutes a day: two days online plus one day offline, or fully online." },
+      { q: "Who is the 3-Day Warrior Mind Workshop for?", a: "Athletes who are ready to go deeper than a single session." },
+      { q: "What does the 3-Day workshop cover?", a: "Focus training, emotional control and a real competition mindset: structured mental training with tools you keep for every competition." },
+    ],
     features: [
       "2 days online + 1 day offline (or fully online)",
       "90 minutes of structured training daily",
@@ -190,6 +208,13 @@ export const PROGRAMS: Program[] = [
     focus: "Habit, routine, confidence & performance mindset",
     description:
       "A guided 7-day challenge with daily structured mental-training tasks that build routine, confidence and a performance mindset — momentum you can feel by day seven.",
+    seoDescription:
+      "A guided 7-day challenge of daily mental-training tasks that build routine, confidence and a performance mindset in students and athletes.",
+    faqs: [
+      { q: "What happens in the 7-Day Athlete Mindset Challenge?", a: "You get daily structured mental-training tasks for seven days, guided by Kishore Kumar." },
+      { q: "Who is the 7-Day challenge for?", a: "Students and athletes who want to build habits and a routine that sticks." },
+      { q: "What does the 7-Day challenge build?", a: "Habit, routine, confidence and a performance mindset, with momentum you can feel by day seven." },
+    ],
     features: [
       "Daily structured mental-training tasks",
       "Build a routine that actually sticks",
@@ -205,6 +230,13 @@ export const PROGRAMS: Program[] = [
     focus: "Identity shift, consistency, emotional control & performance tracking",
     description:
       "An advanced 21-day program combining sports psychology with martial-arts discipline — identity shift, consistency, emotional control and weekly performance tracking for committed competitive athletes.",
+    seoDescription:
+      "An advanced 21-day program blending sports psychology with martial-arts discipline, with weekly performance tracking for competitive athletes.",
+    faqs: [
+      { q: "What is the 21-Day Warrior Mind Transformation?", a: "An advanced 21-day program that combines sports psychology with martial-arts discipline: identity shift, consistency and emotional control." },
+      { q: "Who is the 21-Day program for?", a: "Committed competitive athletes." },
+      { q: "How is progress tracked in the 21-Day program?", a: "Through weekly progress tracking and reviews." },
+    ],
     features: [
       "Advanced mindset + martial-arts discipline",
       "Weekly progress tracking & reviews",
@@ -220,6 +252,13 @@ export const PROGRAMS: Program[] = [
     focus: "Your individual performance challenges",
     description:
       "Private one-to-one athlete mindset coaching with Kishore Kumar, fully personalised to your sport and goals — honest feedback, a tailored plan, and support between sessions.",
+    seoDescription:
+      "Private one-to-one athlete mindset coaching with Kishore Kumar, personalised to your sport and goals, with support between sessions.",
+    faqs: [
+      { q: "What is personal coaching with Kishore Kumar?", a: "Private one-to-one athlete mindset coaching, fully personalised to your sport and goals, with honest feedback, a tailored plan and support between sessions." },
+      { q: "Is personal coaching online or in person?", a: "Personal coaching runs online so you can work together wherever you are. In-person options are available in and around Chennai." },
+      { q: "How long are personal coaching sessions?", a: "Personal coaching sessions are scheduled to fit your needs." },
+    ],
     features: [
       "Fully personalised to your sport & goals",
       "Private sessions, honest feedback",
@@ -235,6 +274,13 @@ export const PROGRAMS: Program[] = [
     focus: "Discipline, confidence, emotional control & athlete performance",
     description:
       "Group athlete-mindset and discipline workshops for schools, colleges, academies and gyms in Chennai — flexible 1-day to multi-day formats that bring focus, confidence and emotional control to your whole squad.",
+    seoDescription:
+      "Athlete-mindset and discipline workshops for Chennai schools, colleges, academies and gyms, in flexible 1-day to multi-day formats.",
+    faqs: [
+      { q: "Who can book a School / Academy Workshop?", a: "Schools, colleges, academies and gyms in Chennai." },
+      { q: "What formats are available for institutions?", a: "Flexible 1-day to multi-day formats designed for groups and teams, delivered online or on-campus." },
+      { q: "What do school and academy workshops cover?", a: "Discipline, confidence, emotional control and athlete performance for your whole squad." },
+    ],
     features: [
       "Designed for groups & teams",
       "Flexible 1-day to multi-day formats",

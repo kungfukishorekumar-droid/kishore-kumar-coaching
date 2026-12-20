@@ -14,7 +14,7 @@ import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PostCard } from "@/components/blog/post-card";
 import { TopicChips } from "@/components/blog/topic-chips";
-import { SEO } from "@/lib/seo";
+import { SEO, pageTitle } from "@/lib/seo";
 import { jsonLdString } from "@/lib/utils";
 import { topics, topicSlug as toSlug } from "@/content/topics";
 import { SORTED_POSTS } from "@/content/blog";
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const url = `${SEO.siteUrl}/blog/topic/${topic}/`;
   return {
-    title: `${t.name} Articles — Kishore Kumar, Chennai`,
+    title: pageTitle(`${t.name} Articles`),
     description: `${t.count} articles on ${t.name.toLowerCase()} by Kishore Kumar — National Wushu Medalist and sports psychologist in ${SEO.address.locality}.`,
     alternates: { canonical: url },
     openGraph: {

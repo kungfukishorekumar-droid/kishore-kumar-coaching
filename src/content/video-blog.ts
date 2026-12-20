@@ -31,6 +31,7 @@ type VideoSeed = Omit<BlogPost, "image" | "imageAlt" | "photo" | "publishedAt" |
 const SEEDS: VideoSeed[] = [
   {
     slug: "why-we-get-nervous-during-competitions",
+    seoTitle: "Why Do We Get Nervous Before Competitions?",
     title: "Why Do We Get Nervous During Competitions? The Psychology Explained",
     description:
       "Competition nerves are a threat response, not a character flaw. Kishore Kumar explains the psychology and what actually reduces it.",
@@ -78,6 +79,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "either-win-or-disappear-coaching-motivation",
+    seoTitle: "“Either Win or Disappear”: When Coaching Turns Harmful",
     title: "“Either Win or Disappear”: When Coaching Motivation Turns Harmful",
     description:
       "Fear-based coaching produces short-term compliance and long-term damage. What actually builds durable athletes, from Chennai coach Kishore Kumar.",
@@ -123,6 +125,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "harsh-words-create-fear-not-growth",
+    seoTitle: "Harsh Words Create Fear, Not Growth, in Athletes",
     title: "Harsh Words Create Fear, Not Growth: A Lesson on Motivating Athletes",
     description:
       "Why harsh criticism damages young athletes, and how to give hard feedback that actually improves performance.",
@@ -171,6 +174,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "martial-arts-began-as-war-arts",
+    seoTitle: "Martial Arts Began as War Arts: Kung Fu, Karate, Silambam",
     title: "Martial Arts Began as War Arts: The Truth About Kung Fu, Karate & Silambam",
     description:
       "Kung Fu, Karate and Tamil Nadu's Silambam all began as battlefield systems. What that origin means for how we train today.",
@@ -217,6 +221,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "morning-vs-evening-workout-sports-training",
+    seoTitle: "Morning vs Evening Workout: Which Is Better for Sport?",
     title: "Morning vs Evening Workout: Which Is Better for Sports Training?",
     description:
       "What the evidence says about training time — strength, skill and endurance all peak differently. A practical answer for athletes.",
@@ -262,6 +267,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "dont-let-others-define-your-success",
+    seoTitle: "Don't Let Others Define Your Success",
     title: "The Power of Learning and Growth: Don't Let Others Define Your Success",
     description:
       "Why external definitions of success derail athletes, and how to build standards you actually control.",
@@ -354,6 +360,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "tamil-nadu-support-young-athletes-sdat-khelo-india",
+    seoTitle: "SDAT and Khelo India: How Tamil Nadu Supports Athletes",
     title: "How Tamil Nadu Supports Young Athletes: SDAT and Khelo India Explained",
     description:
       "What SDAT and Khelo India actually offer young athletes in Tamil Nadu, and how families in Chennai can access support.",
@@ -453,6 +460,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "stop-comparing-yourself-to-others",
+    seoTitle: "Stop Comparing Yourself to Others: A Method for Athletes",
     title: "Stop Comparing Yourself to Others: A Practical Method for Athletes",
     description:
       "Comparison steals attention from the only performance you control. How athletes break the habit.",
@@ -498,6 +506,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "consistency-beats-motivation",
+    seoTitle: "Consistency Beats Motivation: Stop Scrolling, Start Living",
     title: "Consistency Beats Motivation: Stop Scrolling and Start Living",
     description:
       "Motivation is a feeling and feelings fluctuate. How athletes build systems that work on the days motivation doesn't show up.",
@@ -542,6 +551,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "get-comfortable-being-uncomfortable",
+    seoTitle: "Get Comfortable Being Uncomfortable: How Growth Works",
     title: "Get Comfortable Being Uncomfortable: The Real Mechanism of Growth",
     description:
       "Adaptation happens at the edge of your capacity. How athletes learn to stay in productive discomfort without burning out.",
@@ -587,6 +597,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "five-minutes-scrolling-becomes-two-hours",
+    seoTitle: "How 5 Minutes of Scrolling Becomes 2 Hours",
     title: "How 5 Minutes of Scrolling Becomes 2 Hours — and How to Break the Loop",
     description:
       "Why short scrolling sessions expand, what it costs athletes in focus and sleep, and practical ways to break the pattern.",
@@ -634,6 +645,7 @@ const SEEDS: VideoSeed[] = [
 
   {
     slug: "the-biggest-lie-about-motivation",
+    seoTitle: "The Biggest Lie About Motivation (And What Drives Action)",
     title: "The Biggest Lie About Motivation (And What Actually Drives Action)",
     description:
       "The myth that motivation precedes action gets it backwards. Why action comes first, and what that changes.",

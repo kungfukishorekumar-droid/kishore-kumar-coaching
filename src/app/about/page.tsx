@@ -30,7 +30,7 @@ import { Counter } from "@/components/ui/counter";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { RailMeta, RailScope } from "@/components/ui/rail";
 import { CREDENTIALS, METHOD, METHOD_KANJI, SITE, STATS } from "@/lib/site";
-import { SEO } from "@/lib/seo";
+import { SEO, pageTitle } from "@/lib/seo";
 import { PHOTOS, imageObject } from "@/lib/media";
 import { shareImages } from "@/lib/og-cards";
 import { jsonLdString } from "@/lib/utils";
@@ -54,12 +54,16 @@ const URL = `${SEO.siteUrl}/about/`;
 const DESCRIPTION =
   "Kishore Kumar is a Chennai-based sports psychologist, National Wushu Medalist and martial arts coach, the founder of Spartacus Martial Arts Chennai and the creator of the Warrior Mind Method™ for athletes.";
 
+/** Meta description, kept under ~155 characters so search results show it whole. */
+const META_DESCRIPTION =
+  "Kishore Kumar: Chennai sports psychologist, National Wushu Medalist, founder of Spartacus Martial Arts and creator of the Warrior Mind Method™.";
+
 /** The long-form story. This page is the profile; that post is the narrative. */
 const STORY = "/blog/who-is-kishore-kumar-sports-psychologist-chennai/";
 
 export const metadata: Metadata = {
-  title: "About Kishore Kumar — Sports Psychologist & Martial Arts Coach, Chennai",
-  description: DESCRIPTION,
+  title: pageTitle("About Kishore Kumar — Sports Psychologist, Chennai"),
+  description: META_DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
     images: shareImages("about").og,

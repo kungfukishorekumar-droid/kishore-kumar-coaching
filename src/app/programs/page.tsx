@@ -14,15 +14,15 @@ import { KineticBand } from "@/components/ui/kinetic-band";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { ProgramCard } from "@/components/programs/program-card";
 import { PROGRAMS } from "@/lib/site";
-import { SEO } from "@/lib/seo";
+import { SEO, pageTitle } from "@/lib/seo";
 import { jsonLdString } from "@/lib/utils";
 
 const url = `${SEO.siteUrl}/programs/`;
 
 export const metadata: Metadata = {
-  title: "Athlete Mindset & Martial Arts Programs in Chennai",
+  title: pageTitle("Athlete Mindset & Martial Arts Programs in Chennai"),
   description:
-    "Explore Kishore Kumar's sports psychology + martial arts programs in Chennai — 1-day and 3-day workshops, a 7-day challenge, a 21-day transformation, personal coaching, and school & academy workshops.",
+    "Sports psychology and martial arts programs in Chennai: 1-day and 3-day workshops, a 7-day challenge, 21-day program, 1-on-1 and school workshops.",
   alternates: { canonical: url },
   openGraph: {
     images: shareImages("programs").og,
