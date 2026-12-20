@@ -240,10 +240,25 @@ export default function RootLayout({
             and the CRM drops duplicates by phone number so it cannot double
             count. afterInteractive keeps it off the critical render path.
             Setup notes live in the CRM repo: CONNECT-WEBSITES.md */}
+        {/* data-track="off": visits are counted by track.js below, so this
+            script keeps only its lead-backup job. With both counting, every
+            page view landed in the CRM twice. */}
         <Script
           src="https://crm.spartacusmartialarts.com/warriorcrm.js"
           data-site="kishorekumarcoach.com"
+          data-track="off"
           strategy="afterInteractive"
+        />
+        {/* WarriorCRM visitor tracker (Kishore's choice, 2026-12-20). A plain
+            <script>, not next/script: track.js reads its data-site through
+            document.currentScript and quits when that is null, which it is
+            for a script Next injects after hydration. async keeps it off the
+            render path. It counts the landing page of each visit only —
+            unlike warriorcrm.js it does not follow client-side navigation. */}
+        <script
+          src="https://crm.spartacusmartialarts.com/track.js"
+          data-site="kishorekumarcoach.com"
+          async
         />
       </body>
     </html>
