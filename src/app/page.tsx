@@ -22,7 +22,6 @@ import { Solution } from "@/components/sections/Solution";
 import { PageThreeMindset } from "@/components/sections/PageThreeMindset";
 import { WarriorMindMethod } from "@/components/sections/WarriorMindMethod";
 import { PageSixAuthority } from "@/components/sections/PageSixAuthority";
-import { WarriorCoreBlock } from "@/components/sections/WarriorCoreBlock";
 import { Programs } from "@/components/sections/Programs";
 import { WorkshopSection } from "@/components/sections/WorkshopSection";
 import { LocalSEOSection } from "@/components/sections/LocalSEOSection";
@@ -71,10 +70,10 @@ export default function Home() {
           top={["Focus", "Fire", "Flow", "Forge", "Fight"]}
           bottom={["Train the mind", "Like the body", "心技体"]}
         />
-        {/* 6 */} <WarriorMindMethod />
+        {/* 6 — the signature: five sculpted 3D pillars, told by the scroll.
+            three.js loads on approach, long after the hero has painted. */}
+        <WarriorMindMethod />
         {/* 7 */} <PageSixAuthority />
-        {/* Real WebGL — lazy, below the fold, CSS emblem as fallback */}
-        <WarriorCoreBlock />
         <SectionDivider className="container max-w-3xl" />
         {/* 8 */} <Programs />
         {/* Workshop */} <WorkshopSection />

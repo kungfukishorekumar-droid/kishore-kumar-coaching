@@ -34,6 +34,7 @@ export function ThreeScene({
   rootMargin = "200px",
   loadWhen = "visible",
   finePointerOnly = false,
+  antialias,
 }: {
   factory: SceneFactory;
   /** Rendered until — and instead of — the 3D scene. Must stand on its own. */
@@ -55,6 +56,11 @@ export function ThreeScene({
    * Total Blocking Time in a mobile Lighthouse run.
    */
   finePointerOnly?: boolean;
+  /**
+   * Force edge smoothing on or off. By default only strong devices get it;
+   * solid metal objects need it everywhere, or their silhouettes stair-step.
+   */
+  antialias?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -151,7 +157,7 @@ export function ThreeScene({
       const renderer = new THREE.WebGLRenderer({
         canvas: canvas!,
         alpha: true, // the page's own gradients show through
-        antialias: quality === "high",
+        antialias: antialias ?? quality === "high",
         powerPreference: quality === "high" ? "high-performance" : "low-power",
       });
       renderer.setClearAlpha(0);
@@ -162,7 +168,7 @@ export function ThreeScene({
 
       let handle: SceneHandle;
       try {
-        handle = factoryRef.current({ THREE, scene, camera, quality });
+        handle = factoryRef.current({ THREE, scene, camera, renderer, quality });
       } catch {
         // A scene that cannot build is not worth taking the section down for.
         renderer.dispose();
@@ -223,7 +229,7 @@ export function ThreeScene({
         raf = requestAnimationFrame(tick);
         // Clamped: a tab restored after minutes would otherwise hand the scene
         // one enormous delta and teleport everything.
-        const dt = Math.min((now - last) / 1000, 1 / 20);
+        const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 20));
         last = now;
         elapsed += dt;
 
@@ -250,7 +256,10 @@ export function ThreeScene({
       // Runs only while on screen. Separate from the loader observer below,
       // which fires once and is done.
       const vis = new IntersectionObserver(
-        ([entry]) => (entry.isIntersecting ? play() : pause()),
+        // The LAST entry, not the first: a busy page can deliver "off screen"
+        // and "on screen" in one batch, and acting on the stale one leaves the
+        // scene paused — a blank canvas — until it is scrolled away and back.
+        (entries) => (entries[entries.length - 1].isIntersecting ? play() : pause()),
         { threshold: 0 }
       );
       vis.observe(wrap!);
@@ -294,8 +303,9 @@ export function ThreeScene({
 
     // Load on approach. `once`-style: disconnected as soon as it fires.
     const loader = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        // Any entry will do here: once near, always load.
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         loader.disconnect();
         void start();
       },
@@ -308,7 +318,7 @@ export function ThreeScene({
       loader.disconnect();
       cleanup?.();
     };
-  }, [rootMargin, loadWhen, finePointerOnly]);
+  }, [rootMargin, loadWhen, finePointerOnly, antialias]);
 
   return (
     <div ref={wrapRef} className={cn("relative", className)}>

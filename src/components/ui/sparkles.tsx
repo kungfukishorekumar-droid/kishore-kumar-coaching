@@ -162,8 +162,8 @@ export function Sparkles({
     ro.observe(canvas);
 
     const io = new IntersectionObserver(
-      ([entry]) =>
-        entry.isIntersecting && !document.hidden && built ? start() : stop(),
+      (entries) =>
+        entries[entries.length - 1].isIntersecting && !document.hidden && built ? start() : stop(),
       { rootMargin: "120px" }
     );
     io.observe(canvas);

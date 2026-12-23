@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  MessageCircle,
   Bot,
   ChevronDown,
   Medal,
@@ -12,30 +11,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { FloatingShapes, GlowRing } from "@/components/ui/floating-shapes";
 import { AuthorityBadge } from "@/components/ui/authority-badge";
-import { HeroGalaxy } from "@/components/three/scenes";
+import { TiltCard } from "@/components/ui/tilt-card";
+import { WordRing } from "@/components/ui/word-ring";
 import { LeadCta } from "@/components/shared/lead-gate";
-import { HERO, SITE } from "@/lib/site";
+import { HERO, METHOD, SITE } from "@/lib/site";
 import { PORTRAIT } from "@/lib/portrait";
 
-/**
- * Floating credential badges around the portrait.
- *
- * Positions are responsive on purpose. The badges only hang outside the image
- * from `2xl` up; below that they tuck to the image edge.
- *
- * Why 2xl and not xl: the container maxes out at 1280px, so it only gains side
- * margin once the viewport exceeds that. At exactly xl (1280px — which matches
- * while the visible area is ~1270px, since media queries count the scrollbar)
- * the container spans the full width with nothing to spare, and a -7% offset
- * pushed the right-hand badges past the viewport, where the section's
- * overflow-hidden clipped them mid-word. 2xl (1536px) leaves ~128px each side.
- */
+/** Credentials: a swipe row on phones, the trust line on computers. */
 const authorityBadges = [
-  { title: "National Wushu Medalist", icon: Medal, pos: "absolute left-0 top-[9%] 2xl:left-[-6%]", tint: "gold" },
-  { title: "Sports Psychologist", icon: Brain, pos: "absolute right-0 top-[18%] 2xl:right-[-6%]", tint: "electric" },
-  { title: "Martial Artist", icon: Flame, pos: "absolute left-0 top-[47%] 2xl:left-[-8%]", tint: "gold" },
-  { title: "Wushu Coach & State Judge", icon: ShieldCheck, pos: "absolute right-0 bottom-[25%] 2xl:right-[-7%]", tint: "electric" },
-  { title: "Athlete Mindset Coach", icon: Target, pos: "absolute left-0 bottom-[13%] 2xl:left-[-5%]", tint: "gold" },
+  { title: "National Wushu Medalist", icon: Medal, tint: "gold" },
+  { title: "Sports Psychologist", icon: Brain, tint: "electric" },
+  { title: "Martial Artist", icon: Flame, tint: "gold" },
+  { title: "Wushu Coach & State Judge", icon: ShieldCheck, tint: "electric" },
+  { title: "Athlete Mindset Coach", icon: Target, tint: "gold" },
 ] as const;
 
 const trustLine = [
@@ -70,13 +58,6 @@ export function Hero() {
           maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
         }}
       />
-      {/* WebGL galaxy behind the hero — desktop only, and only after the page
-          has loaded and gone idle, so three.js never competes with the LCP
-          portrait or the fonts. Phones, reduced motion and anything without
-          WebGL keep the 2D sparkles, which are what the server renders. */}
-      {/* Faded out toward the bottom: the section clips its overflow, so
-          without the mask the galaxy stops at a hard line where the hero ends. */}
-      <HeroGalaxy className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]" />
       {/* 3D perspective floor running toward the viewer — CSS only, so it
           costs the LCP nothing (see .floor-3d in globals.css). */}
       <div aria-hidden className="floor-3d pointer-events-none absolute inset-x-0 bottom-0 h-[42%] opacity-60">
@@ -86,53 +67,46 @@ export function Hero() {
       <div className="container relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         {/* IMAGE — seen first (top on mobile, right on desktop) */}
         <div
-          className="anim-scale anim-solid relative order-1 mx-auto w-full max-w-sm sm:max-w-md lg:order-2 lg:max-w-none"
+          className="anim-scale anim-solid relative order-1 mx-auto w-[82%] max-w-sm sm:max-w-md lg:order-2 lg:w-[88%] lg:max-w-none"
           style={{ "--d": "60ms" } as React.CSSProperties}
         >
           <GlowRing className="left-1/2 top-1/2 size-[118%] -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute left-1/2 top-1/2 -z-10 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-400/10 blur-3xl" />
           <div className="absolute -bottom-10 -right-10 -z-10 size-48 rounded-full bg-electric-500/15 blur-3xl" />
 
-          <div className="shine-border relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-50 shadow-glow-lg">
-            {/* Mobile LCP element. fetchPriority high tells the browser to
-                pull this ahead of the fonts and decorative assets; width/height
-                reserve the box so it never shifts layout (CLS). */}
-            <img
-              src={PORTRAIT.src}
-              srcSet={PORTRAIT.srcSet}
-              sizes={PORTRAIT.sizes}
-              alt="Kishore Kumar — Sports Psychology & Martial Arts Coach, Chennai"
-              className="aspect-[4/4.6] w-full object-cover object-top sm:aspect-[4/5] lg:aspect-[5/6]"
-              width={800}
-              height={1000}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent" />
-            {/* Taller fade on phones: the headline below rises over it */}
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink via-ink/60 to-transparent lg:h-1/3 lg:via-transparent" />
-          </div>
-
-          {/* Floating authority badges — desktop only, around the image */}
-          {authorityBadges.map((b, i) => (
-            <AuthorityBadge
-              key={b.title}
-              title={b.title}
-              icon={b.icon}
-              tint={b.tint}
-              position={b.pos}
-              delay={0.45 + i * 0.12}
-              className="hidden lg:block"
-            />
-          ))}
+          {/* The portrait and the ring share one 3D space, so the band's near
+              side passes in front of him and its far side goes behind — and
+              with a mouse the two turn together. */}
+          <TiltCard max={7} lift={0} glare={false} perspective={1300} className="[container-type:inline-size]">
+            <div className="shine-border relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-50 shadow-glow-lg">
+              {/* Mobile LCP element. fetchPriority high tells the browser to
+                  pull this ahead of the fonts and decorative assets; width/height
+                  reserve the box so it never shifts layout (CLS). */}
+              <img
+                src={PORTRAIT.src}
+                srcSet={PORTRAIT.srcSet}
+                sizes={PORTRAIT.sizes}
+                alt="Kishore Kumar — Sports Psychology & Martial Arts Coach, Chennai"
+                className="aspect-[4/4.6] w-full object-cover object-top sm:aspect-[4/5] lg:aspect-[5/6]"
+                width={800}
+                height={1000}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent" />
+              {/* Taller fade on phones: the headline below rises over it */}
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink via-ink/60 to-transparent lg:h-1/3 lg:via-transparent" />
+            </div>
+            <WordRing words={METHOD.map((step) => step.tag)} className="hero-ring" />
+          </TiltCard>
         </div>
 
         {/* CONTENT — after the image (below on mobile, left on desktop).
             On phones it rises over the portrait's faded lower half, like a
             poster: the headline lands on the first screen instead of a full
             screen down, and the photo and the promise read as one picture. */}
-        <div className="relative z-10 order-2 -mt-28 min-w-0 text-center sm:-mt-24 lg:order-1 lg:mt-0 lg:text-left">
+        <div className="relative z-10 order-2 -mt-24 min-w-0 text-center sm:-mt-24 lg:order-1 lg:mt-0 lg:text-left">
 
           <h1
             className="anim-rise anim-solid text-balance font-display text-fluid-3xl font-extrabold uppercase tracking-[-0.03em]"
@@ -156,9 +130,10 @@ export function Hero() {
             {HERO.sub}
           </p>
 
-          {/* CTAs */}
+          {/* One gold action, one quiet alternative, one text link. WhatsApp is
+              already one tap away in the navbar and the floating bar. */}
           <div
-            className="anim-rise mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start"
+            className="anim-rise mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start"
             style={{ "--d": "280ms" } as React.CSSProperties}
           >
             <LeadCta
@@ -169,35 +144,19 @@ export function Hero() {
               Book Free Athlete Mindset Call
               <ArrowRight className="size-4" />
             </LeadCta>
-            <Button asChild size="lg" variant="electric">
+            <Button asChild size="lg" variant="outline">
               <a href={SITE.customGpt} target="_blank" rel="noreferrer">
                 <Bot className="size-4" />
                 Try Athlete Mindset GPT
               </a>
             </Button>
-          </div>
-
-          <div
-            className="anim-rise mt-3 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:justify-start"
-            style={{ "--d": "340ms" } as React.CSSProperties}
-          >
-            <LeadCta
-              size="md"
-              variant="outline"
-              intent="I have a quick question."
-              campaign="hero-chat"
-              title="Ask Coach Kishore"
-            >
-              <MessageCircle className="size-4" />
-              Chat on WhatsApp
-            </LeadCta>
-            <Button asChild size="md" variant="ghost">
-              <a href="#programs">Explore Programs →</a>
+            <Button asChild variant="ghost">
+              <a href="#programs">Explore programs</a>
             </Button>
           </div>
 
-          {/* Authority badges — mobile swipe row (desktop uses floating
-              badges and the trust line below). After the buttons, so the
+          {/* Authority badges — mobile swipe row (desktop uses the
+              trust line below). After the buttons, so the
               first screen is the promise and the action. */}
           <div className="scroll-row -mx-6 mt-8 flex min-w-0 snap-x gap-2.5 overflow-x-auto scroll-px-6 px-6 pb-2 lg:hidden">
             {authorityBadges.map((b, i) => (
@@ -220,8 +179,9 @@ export function Hero() {
           >
             {trustLine.map((t, i) => (
               <span key={t} className="flex items-center gap-2.5">
-                {i > 0 && <span className="text-gold-400/40">|</span>}
+                {/* Trailing, so a wrapped line never starts with a separator */}
                 {t}
+                {i < trustLine.length - 1 && <span className="text-gold-400/40">|</span>}
               </span>
             ))}
           </div>

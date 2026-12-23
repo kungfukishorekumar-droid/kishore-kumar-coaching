@@ -35,6 +35,8 @@ export type SceneFactory = (args: {
   THREE: ThreeModule;
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /** For building environment maps. The host owns it: never dispose it here. */
+  renderer: THREE.WebGLRenderer;
   /**
    * "low" on phones, low-core devices and anything reporting a data saver.
    * Scenes should cut geometry detail and particle counts, not visual identity.

@@ -1,104 +1,89 @@
-import { Reveal, RevealGroup } from "@/components/ui/reveal";
-import { RailMeta, RailScope } from "@/components/ui/rail";
-import { Depth, TiltCard } from "@/components/ui/tilt-card";
-import { Icon } from "@/components/ui/icon";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-import { FloatingShapes } from "@/components/ui/floating-shapes";
+import { LeadCta } from "@/components/shared/lead-gate";
+import { FormsStage } from "@/components/three/forms-stage";
 import { METHOD, METHOD_KANJI } from "@/lib/site";
 
+const pillars = METHOD.map((m) => ({
+  tag: m.tag,
+  kanji: METHOD_KANJI[m.tag],
+  id: `pillar-${m.tag.toLowerCase()}`,
+}));
 
+/**
+ * The Warrior Mind Method — the site's signature section.
+ *
+ * Five panels of ordinary text scroll over a stage that stays in place, where
+ * each pillar is a sculpted object acting itself out (src/components/three/
+ * forms.ts). Server-rendered: every word here is in the HTML, and without
+ * WebGL the panels still read as five full-screen statements.
+ *
+ * No overflow-hidden on this section or its ancestors — it would stop the
+ * stage from sticking.
+ */
 export function WarriorMindMethod() {
   return (
-    <section id="method" className="relative overflow-hidden py-24">
-      <FloatingShapes
-        shapes={[
-          { className: "right-[6%] top-[10%]", size: 220, tint: "gold", duration: 16 },
-          { className: "left-[5%] bottom-[8%]", size: 180, tint: "electric", duration: 18, delay: 1 },
-        ]}
-      />
+    <section id="method" className="relative pt-24">
       <div className="container relative">
-        <Reveal className="mx-auto mb-16 max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">
-            <span className="h-px w-6 bg-gold-400" />
+            <span aria-hidden="true" className="h-px w-6 bg-gold-400" />
             The Framework
           </span>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+          <h2 className="mt-4 font-display text-5xl font-bold uppercase leading-[0.95] sm:text-7xl">
             The <span className="text-gradient-gold">Warrior Mind</span> Method™
           </h2>
-          <p className="mt-4 text-foreground/65">
+          <p className="mx-auto mt-5 max-w-xl text-foreground/70">
             Five disciplines that turn a talented athlete into an unshakable
             competitor. Focus · Fire · Flow · Forge · Fight.
           </p>
         </Reveal>
+      </div>
 
-        <RailScope>
-        <RevealGroup className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="forms">
+        <FormsStage pillars={pillars} />
+        <div className="forms-panels">
           {METHOD.map((step, i) => (
-            <Reveal key={step.tag} className="h-full">
-              <TiltCard className="h-full" max={10} lift={24}>
-                {/*
-                  Built in layers so the content can float off the card.
-                  The glass face is a SIBLING behind the content, not its
-                  wrapper: backdrop-filter and overflow clipping both flatten
-                  3D, so anything inside the glass would be pressed back onto
-                  one plane. Here only the face is flat; the icon, title and
-                  copy each sit at their own depth in front of it, and slide
-                  against one another as the card turns.
-                */}
-                <div className="group relative h-full rounded-3xl p-7 [transform-style:preserve-3d]">
-                  {/* `!absolute`: .shine-border sets position: relative (it anchors its
-                      own ::before), and it wins over the plain utility — which
-                      collapsed this face to its 2px border. */}
-                  <div className="!absolute inset-0 overflow-hidden rounded-3xl glass shine-border">
-                    <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-gold-400/0 blur-2xl transition-all duration-500 group-hover:bg-gold-400/25" />
-                    <span className="ink-in pointer-events-none absolute right-4 top-2 origin-top-right font-display text-7xl text-white/[0.04] transition-colors group-hover:text-gold-400/10">
-                      {METHOD_KANJI[step.tag]}
-                    </span>
-                  </div>
-
-                  <Depth z={56} className="relative flex items-center justify-between">
-                    <div className="grid size-14 place-items-center rounded-2xl bg-gold-gradient text-ink shadow-key-gold">
-                      <Icon name={step.icon} className="size-7" />
-                    </div>
-                    <span className="font-display text-2xl font-bold text-white/15">
-                      {`0${i + 1}`}
-                    </span>
-                  </Depth>
-                  <Depth z={36} className="relative">
-                    <h3 className="mt-5 font-display text-2xl font-bold uppercase tracking-wide text-foreground">
-                      {step.tag}
-                    </h3>
-                  </Depth>
-                  <Depth z={18} className="relative">
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/65">
-                      {step.desc}
-                    </p>
-                  </Depth>
+            <article key={step.tag} id={pillars[i].id} className="forms-panel">
+              <div className="container">
+                <div className="forms-copy">
+                  <p className="forms-count tabular">
+                    {i + 1}
+                    <span> / {METHOD.length}</span>
+                  </p>
+                  <h3 className="font-display uppercase">{step.tag}</h3>
+                  <p className="forms-desc">{step.desc}</p>
                 </div>
-              </TiltCard>
-            </Reveal>
-          ))}
-
-          {/* CTA tile */}
-          <Reveal className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-3xl glass-gold p-7">
-              <div>
-                <h3 className="font-display text-2xl font-bold uppercase">
-                  Built for your sport
-                </h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  The same method, tailored to combat athletes, team players,
-                  individual performers and young students.
-                </p>
               </div>
-              <Button asChild className="mt-6 w-full" size="lg">
-                <a href="#programs">See the Programs</a>
-              </Button>
-            </div>
-          </Reveal>
-        </RevealGroup>
-        <RailMeta label="Swipe the method" />
-        </RailScope>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="container relative pb-24 pt-6">
+        <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-3xl glass-gold p-8 text-center md:flex-row md:justify-between md:text-left">
+          <div>
+            <h3 className="font-display text-3xl font-bold uppercase">Built for your sport</h3>
+            <p className="mt-2 max-w-md text-foreground/70">
+              The same method, tailored to combat athletes, team players,
+              individual performers and young students.
+            </p>
+          </div>
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
+            <LeadCta
+              size="lg"
+              intent="I'd like to book a free athlete mindset call."
+              campaign="method-book-call"
+            >
+              Book Free Call
+              <ArrowRight className="size-4" />
+            </LeadCta>
+            <Button asChild variant="ghost">
+              <a href="#programs">See the programs</a>
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

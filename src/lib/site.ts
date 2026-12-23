@@ -365,10 +365,12 @@ export const REVIEW_STATS = {
   reviews: "100+", // ← replace with real total review count
 };
 
-/** Trust-summary cards under the reviews header (edit freely). */
+/**
+ * Trust-summary cards under the reviews header (edit freely).
+ * The rating and review count stay off the page until REVIEW_STATS holds real
+ * figures; then add them back here as the first two cards.
+ */
 export const REVIEW_SUMMARY = [
-  { value: `${REVIEW_STATS.rating}★`, label: "Average rating (placeholder)" },
-  { value: REVIEW_STATS.reviews, label: "Reviews across platforms (placeholder)" },
   { value: "Parents", label: "Trusted by parents & families" },
   { value: "Mind + Body", label: "Martial arts & mindset training" },
   { value: "Chennai", label: "Local Chennai-based academy" },

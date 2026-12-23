@@ -11,6 +11,7 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
+import { RailMeta, RailScope } from "@/components/ui/rail";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { FloatingShapes } from "@/components/ui/floating-shapes";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,8 @@ type Tab = (typeof TABS)[number];
 const ALL_REVIEWS = REVIEW_SOURCES.flatMap((s) =>
   s.reviews.map((r) => ({ ...r, platform: s.platform, accent: s.accent }))
 );
+
+const LINKED_SOURCES = REVIEW_SOURCES.filter((s) => s.link && s.link !== "#");
 
 function matches(
   r: (typeof ALL_REVIEWS)[number],
@@ -137,7 +140,7 @@ export function Reviews() {
         </Reveal>
 
         {/* Trust-summary cards */}
-        <RevealGroup className="mb-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" stagger={0.05}>
+        <RevealGroup className="mb-12 grid grid-cols-2 gap-3 lg:grid-cols-4" stagger={0.05}>
           {REVIEW_SUMMARY.map((s) => (
             <Reveal key={s.label}>
               <div className="glass flex h-full flex-col items-center justify-center rounded-2xl px-3 py-5 text-center">
@@ -153,8 +156,11 @@ export function Reviews() {
         </RevealGroup>
 
         {/* Platform source panels */}
-        <RevealGroup className="mb-12 grid gap-5 md:grid-cols-3">
-          {REVIEW_SOURCES.map((src) => (
+        {/* Only platforms with a real profile link: a "View on Google" button
+            that goes nowhere costs more trust than it earns. Add the link in
+            site.ts and the panel appears. */}
+        <RevealGroup className={cn("mb-12 grid gap-5 md:grid-cols-3", !LINKED_SOURCES.length && "hidden")}>
+          {LINKED_SOURCES.map((src) => (
             <Reveal key={src.platform} className="h-full">
               <div
                 className="flex h-full flex-col rounded-3xl glass p-6 shine-border"
@@ -209,7 +215,8 @@ export function Reviews() {
         </Reveal>
 
         {/* Review cards */}
-        <m.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <RailScope>
+        <m.div layout className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((r) => (
               <m.div
@@ -256,6 +263,8 @@ export function Reviews() {
             ))}
           </AnimatePresence>
         </m.div>
+        <RailMeta label="Swipe reviews" />
+        </RailScope>
 
         {/* CTA */}
         <Reveal delay={0.1}>

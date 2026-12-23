@@ -2,6 +2,7 @@ import { ArrowRight, MessageCircle, Bot, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GlowRing } from "@/components/ui/floating-shapes";
 import { Reveal } from "@/components/ui/reveal";
+import { FormObject } from "@/components/three/forms-stage";
 import { EmberField } from "@/components/three/scenes";
 import { LeadCta } from "@/components/shared/lead-gate";
 import { SITE } from "@/lib/site";
@@ -16,10 +17,17 @@ export function FinalCTA() {
           <div className="pointer-events-none absolute left-1/2 top-0 size-96 -translate-x-1/2 rounded-full bg-gold-400/20 blur-3xl" />
           {/* Embers rising through the closing panel — the page's last beat.
               Far below the fold, so by the time anyone gets here three.js is
-              usually cached from the Warrior Core block above. */}
+              usually cached from the Five Forms stage above. */}
           <EmberField className="pointer-events-none absolute inset-0" />
+          {/* The jian from the Method section returns: the last image of the story */}
+          <FormObject
+            form="forge"
+            tilt={-1.02}
+            distance={4.3}
+            className="pointer-events-none absolute inset-x-0 top-0 h-56 sm:h-72"
+          />
 
-          <Reveal variant="rise" className="relative mx-auto max-w-3xl">
+          <Reveal variant="rise" className="relative mx-auto max-w-3xl pt-36 sm:pt-48">
             <div className="font-display text-3xl text-gradient-gold sm:text-4xl">
               心技体
             </div>

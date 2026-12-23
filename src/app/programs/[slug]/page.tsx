@@ -14,11 +14,23 @@ import { LeadCta } from "@/components/shared/lead-gate";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { RailMeta, RailScope } from "@/components/ui/rail";
+import { FormObject } from "@/components/three/forms-stage";
+import type { FormName } from "@/components/three/forms";
 import { ProgramCard } from "@/components/programs/program-card";
 import { FAQS, PROGRAMS, getProgram, SITE } from "@/lib/site";
 import { SEO, pageTitle } from "@/lib/seo";
 import { authorRef, publisherRef } from "@/lib/schema";
 import { jsonLdString } from "@/lib/utils";
+
+/** Which of the Five Forms stands for each program, chosen from its focus line. */
+const PROGRAM_FORM: Record<string, FormName> = {
+  "1-day-athlete-mindset-workshop": "fight",
+  "3-day-warrior-mind-workshop": "focus",
+  "7-day-athlete-mindset-challenge": "forge",
+  "21-day-warrior-mind-transformation": "fire",
+  "personal-coaching": "flow",
+  "school-academy-workshop": "forge",
+};
 
 export function generateStaticParams() {
   return PROGRAMS.map((p) => ({ slug: p.slug }));
@@ -241,6 +253,12 @@ export default async function ProgramPage({ params }: Params) {
               style={{ "--d": "180ms" } as React.CSSProperties}
             >
               <GlowRing className="left-1/2 top-1/2 size-[120%] -translate-x-1/2 -translate-y-1/2" />
+              {/* The pillar this program leans on, standing on top of the facts */}
+              <FormObject
+                form={PROGRAM_FORM[program.slug] ?? "focus"}
+                loadWhen="idle"
+                className="pointer-events-none relative z-10 -mb-2 h-64 sm:h-80"
+              />
               <div className="shine-border relative overflow-hidden rounded-[2rem] glass-gold p-7 shadow-glow-lg sm:p-8">
                 {program.featured && <span aria-hidden="true" className="beam-ring" />}
                 <span
