@@ -25,12 +25,13 @@ const localServices = [
   { icon: GraduationCap, title: "School & Academy Workshops" },
 ];
 
+// A button only appears once its "#" is a real link.
 // ⚠️ Replace "#" with your real Google Business Profile / Justdial / BookMyPlayer URLs.
 const directories = [
   { label: "Google Business Profile", href: "#", color: "#4285F4" },
   { label: "Justdial", href: "#", color: "#1F7AE0" },
   { label: "BookMyPlayer", href: "#", color: "#16A34A" },
-];
+].filter((d) => d.href !== "#");
 
 export function LocalSEOSection() {
   return (
@@ -99,22 +100,24 @@ export function LocalSEOSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {directories.map((d) => (
-                <a
-                  key={d.label}
-                  href={d.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold text-foreground/85 transition-colors hover:bg-white/5"
-                  style={{ borderColor: `${d.color}55`, backgroundColor: `${d.color}14` }}
-                >
-                  <Star className="size-3.5" style={{ color: d.color }} />
-                  {d.label}
-                  <ExternalLink className="size-3 opacity-60" />
-                </a>
-              ))}
-            </div>
+            {directories.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {directories.map((d) => (
+                  <a
+                    key={d.label}
+                    href={d.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold text-foreground/85 transition-colors hover:bg-white/5"
+                    style={{ borderColor: `${d.color}55`, backgroundColor: `${d.color}14` }}
+                  >
+                    <Star className="size-3.5" style={{ color: d.color }} />
+                    {d.label}
+                    <ExternalLink className="size-3 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </Reveal>
       </div>

@@ -19,9 +19,8 @@ import { Stats } from "@/components/sections/Stats";
 import { QuickAnswer } from "@/components/sections/QuickAnswer";
 import { Problems } from "@/components/sections/Problems";
 import { Solution } from "@/components/sections/Solution";
-import { PageThreeMindset } from "@/components/sections/PageThreeMindset";
 import { WarriorMindMethod } from "@/components/sections/WarriorMindMethod";
-import { PageSixAuthority } from "@/components/sections/PageSixAuthority";
+import { Coach } from "@/components/sections/Coach";
 import { Programs } from "@/components/sections/Programs";
 import { WorkshopSection } from "@/components/sections/WorkshopSection";
 import { LocalSEOSection } from "@/components/sections/LocalSEOSection";
@@ -64,33 +63,32 @@ export default function Home() {
         {/* 3 */} <Problems />
         <SectionDivider className="container max-w-3xl" />
         {/* 4 */} <Solution />
-        {/* 5 */} <PageThreeMindset />
         {/* Kinetic type — the five pillars run past on the way into the Method */}
         <KineticBand
           top={["Focus", "Fire", "Flow", "Forge", "Fight"]}
           bottom={["Train the mind", "Like the body", "心技体"]}
         />
-        {/* 6 — the signature: five sculpted 3D pillars, told by the scroll.
+        {/* 5 — the signature: five sculpted 3D pillars, told by the scroll.
             three.js loads on approach, long after the hero has painted. */}
         <WarriorMindMethod />
-        {/* 7 */} <PageSixAuthority />
+        {/* 6 — the coach: credentials, right before the offer */} <Coach />
         <SectionDivider className="container max-w-3xl" />
-        {/* 8 */} <Programs />
+        {/* 7 */} <Programs />
         {/* Workshop */} <WorkshopSection />
-        {/* 9 */} <LocalSEOSection />
+        {/* 8 */} <LocalSEOSection />
         <SectionDivider className="container max-w-3xl" tint="electric" />
-        {/* 10 */} <Reviews />
-        {/* 11 */} <Institutions />
-        {/* 12 */} <LeadForm />
-        {/* 13 */} <CustomGPT />
+        {/* 9 */} <Reviews />
+        {/* 10 */} <Institutions />
+        {/* 11 */} <LeadForm />
+        {/* 12 */} <CustomGPT />
         {/* Blog teaser — in-content links from the strongest page on the domain */}
         <LatestArticles />
-        {/* 14 */} <FAQ />
+        {/* 13 */} <FAQ />
         <KineticBand
           top={["Train your mind", "Like a warrior"]}
           bottom={["Perform like a champion", "Mind · Skill · Body"]}
         />
-        {/* 15 */} <FinalCTA />
+        {/* 14 */} <FinalCTA />
       </main>
       <Footer />
       <FloatingCTA />

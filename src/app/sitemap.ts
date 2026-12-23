@@ -54,7 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         photo(PHOTOS.portrait),
         photo(PHOTOS.heroWide),
-        photo(PHOTOS.gesture),
         photo(PHOTOS.strongMind),
         card("home"),
       ],
