@@ -12,7 +12,7 @@ import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { SectionDivider } from "@/components/ui/section-divider";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PORTRAIT } from "@/lib/portrait";
+import { CUTOUT } from "@/lib/media";
 
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
@@ -20,6 +20,7 @@ import { QuickAnswer } from "@/components/sections/QuickAnswer";
 import { Problems } from "@/components/sections/Problems";
 import { Solution } from "@/components/sections/Solution";
 import { WarriorMindMethod } from "@/components/sections/WarriorMindMethod";
+import { FocusDrill } from "@/components/sections/FocusDrill";
 import { Coach } from "@/components/sections/Coach";
 import { Programs } from "@/components/sections/Programs";
 import { WorkshopSection } from "@/components/sections/WorkshopSection";
@@ -41,9 +42,9 @@ export default function Home() {
       <link
         rel="preload"
         as="image"
-        href={PORTRAIT.src}
-        imageSrcSet={PORTRAIT.srcSet}
-        imageSizes={PORTRAIT.sizes}
+        href={CUTOUT.src}
+        imageSrcSet={CUTOUT.srcSet}
+        imageSizes={CUTOUT.sizes}
         fetchPriority="high"
       />
       <JsonLd />
@@ -61,7 +62,6 @@ export default function Home() {
         <Stats />
         {/* 2 */} <QuickAnswer />
         {/* 3 */} <Problems />
-        <SectionDivider className="container max-w-3xl" />
         {/* 4 */} <Solution />
         {/* Kinetic type — the five pillars run past on the way into the Method */}
         <KineticBand
@@ -71,6 +71,8 @@ export default function Home() {
         {/* 5 — the signature: five sculpted 3D pillars, told by the scroll.
             three.js loads on approach, long after the hero has painted. */}
         <WarriorMindMethod />
+        {/* The method, felt: a 20-second go / no-go game */}
+        <FocusDrill />
         {/* 6 — the coach: credentials, right before the offer */} <Coach />
         <SectionDivider className="container max-w-3xl" />
         {/* 7 */} <Programs />

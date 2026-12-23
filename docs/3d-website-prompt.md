@@ -101,3 +101,32 @@ one to the next. Every object must **act out** its pillar, not just decorate it.
 - [ ] No console errors; tests and the production build pass
 - [ ] Lighthouse compared before and after
 - [ ] Live site checked after deploy
+
+---
+
+## Part 2 — the whole site (2026-12-23)
+
+Part 1 gave the homepage one 3D set piece. Part 2 carries that world through
+every page, so the site reads as one designed thing.
+
+**Idea.** A fight poster you can walk into. Five gold objects (focus, fire,
+flow, forge, fight) are the only illustration on the site; everything else is
+very large type, hairlines, and two solid colours.
+
+| Scene | What happens | File |
+| --- | --- | --- |
+| Hero | Cut-out portrait between a giant word and an orbiting band of words | `Hero.tsx`, `coach-stage.tsx` |
+| Gold slab | Direct answer in ink on solid gold, cut on the diagonal | `QuickAnswer.tsx` |
+| The Noise | Scroll flies you through the ten problems | `Problems.tsx` |
+| Fusion | Sword (body) finds the centre of the ring (mind) | `Solution.tsx` |
+| Focus drill | A twenty-second go / no-go game | `FocusDrill.tsx` |
+| Standing art | Objects float off the program cards as they tilt | `art.tsx` |
+| Coverflow | Reviews on a curved wall | `coverflow.tsx` |
+| Blue slab | Institutions: a different buyer, a different room | `Institutions.tsx` |
+| Posters | Every article gets art from its own subject | `post-card.tsx` |
+| Blade cut | Page change as one stroke of gold | `blade-cut.tsx` |
+
+**Rules.** The art is stills rendered from the real 3D models, so a card costs
+one ~25KB image, not WebGL. Scroll effects are CSS timelines behind
+`@supports`; without them, or with reduced motion, each scene is a plain,
+complete layout. All words are real HTML. Styles live in `src/app/scenes.css`.

@@ -9,7 +9,7 @@ import { scrollToId } from "@/lib/utils";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-ink-900/60 pb-10 pt-16">
+    <footer className="relative border-t border-white/10 bg-ink-900/60 pt-16">
       <div className="container">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
@@ -175,6 +175,7 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <div aria-hidden className="wordmark" data-w="KISHORE KUMAR" />
     </footer>
   );
 }

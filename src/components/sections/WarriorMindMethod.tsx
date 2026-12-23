@@ -26,12 +26,12 @@ export function WarriorMindMethod() {
   return (
     <section id="method" className="relative pt-24">
       <div className="container relative">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-5xl text-center">
           <span className="eyebrow">
             <span aria-hidden="true" className="h-px w-6 bg-gold-400" />
             The Framework
           </span>
-          <h2 className="mt-4 font-display text-5xl font-bold uppercase leading-[0.95] sm:text-7xl">
+          <h2 className="slab-title mt-4">
             The <span className="text-gradient-gold">Warrior Mind</span> Method™
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-foreground/70">

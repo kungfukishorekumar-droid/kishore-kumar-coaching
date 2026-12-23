@@ -488,7 +488,7 @@ export function WorkshopSection() {
             <span className="size-1.5 animate-pulse rounded-full bg-gold-400" />
             Upcoming Workshop
           </span>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-tight sm:text-5xl">
+          <h2 className="mt-4 font-display text-fluid-3xl uppercase">
             {WORKSHOP.title}
           </h2>
           <p className="mt-1.5 text-lg text-foreground/55">{WORKSHOP.subtitle}</p>

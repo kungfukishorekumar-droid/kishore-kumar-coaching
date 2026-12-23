@@ -1,46 +1,39 @@
-import {
-  Dumbbell,
-  Brain,
-  Heart,
-  Gauge,
-  Repeat,
-  CalendarCheck,
-  RotateCcw,
-  Sparkles,
-} from "lucide-react";
-import { Reveal, RevealGroup } from "@/components/ui/reveal";
-import { FloatingShapes } from "@/components/ui/floating-shapes";
+import { Reveal } from "@/components/ui/reveal";
+import { Art } from "@/components/ui/art";
 
-const features = [
-  { icon: Dumbbell, label: "Body discipline" },
-  { icon: Brain, label: "Mind control" },
-  { icon: Heart, label: "Emotional strength" },
-  { icon: Gauge, label: "Pressure response" },
-  { icon: Repeat, label: "Confidence through repetition" },
-  { icon: CalendarCheck, label: "Better routines" },
-  { icon: RotateCcw, label: "Comeback mindset" },
+const halves = [
+  {
+    name: "Martial arts builds",
+    items: ["Body discipline", "Confidence through repetition", "Better routines"],
+  },
+  {
+    name: "Sports psychology builds",
+    items: ["Mind control", "Emotional strength", "Pressure response", "Comeback mindset"],
+  },
 ];
 
+/** Body and mind arrive from opposite sides and lock: the sword finds the ring. */
 export function Solution() {
   return (
-    <section id="solution" className="relative overflow-hidden py-24">
-      <FloatingShapes
-        shapes={[
-          { className: "left-[4%] top-[18%]", size: 220, tint: "gold", duration: 14 },
-          { className: "right-[5%] bottom-[10%]", size: 200, tint: "electric", duration: 16, delay: 1 },
-        ]}
-      />
+    <section id="solution" className="relative overflow-clip py-20 sm:py-24">
       <div className="container relative">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">
-            <span className="h-px w-6 bg-gold-400" />
-            The solution
-          </span>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
-            Train the Mind
-            <span className="text-gradient-gold"> Like the Body</span>
+        <Reveal className="mx-auto max-w-4xl text-center">
+          <h2 className="slab-title">
+            Train the Mind<span className="text-gradient-gold"> Like the Body</span>
           </h2>
-          <p className="mt-4 text-pretty text-foreground/70">
+        </Reveal>
+
+        <div aria-hidden className="fusion my-8">
+          <div className="fusion-words">
+            <span data-w="BODY" />
+            <span data-w="MIND" />
+          </div>
+          <Art form="focus" className="fusion-ring" sizes="(min-width: 1024px) 544px, 300px" />
+          <Art form="forge" className="fusion-sword" sizes="(min-width: 1024px) 640px, 320px" />
+        </div>
+
+        <Reveal>
+          <p className="mx-auto max-w-[62ch] text-pretty text-center text-lg text-foreground/80">
             Martial arts builds discipline, control and consistency. Sports
             psychology builds focus, confidence, emotional control and pressure
             handling. Together, they help athletes perform with more clarity,
@@ -48,41 +41,20 @@ export function Solution() {
           </p>
         </Reveal>
 
-        <RevealGroup
-          className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
-          stagger={0.05}
-        >
-          {features.map((f, i) => (
-            <Reveal key={f.label}>
-              <div
-                className="hover-lift [--lift:4px] flex h-full flex-col items-center gap-2.5 rounded-2xl glass p-4 text-center"
-              >
-                <span
-                  className={`grid size-10 place-items-center rounded-xl ${
-                    i % 2
-                      ? "bg-electric-500/12 text-electric-300 ring-1 ring-electric-400/20"
-                      : "bg-gold-400/12 text-gold-300 ring-1 ring-gold-400/20"
-                  }`}
-                >
-                  <f.icon className="size-5" />
-                </span>
-                <span className="text-xs font-semibold leading-tight text-foreground/85">
-                  {f.label}
-                </span>
-              </div>
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+          {halves.map((h, i) => (
+            <Reveal key={h.name} className={i ? "md:text-right" : ""}>
+              <h3 className={`font-semibold ${i ? "text-electric-300" : "text-gold-300"}`}>{h.name}</h3>
+              <ul className="lines mt-3">
+                {h.items.map((t) => (
+                  <li key={t} className="line-title py-3">
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ))}
-
-          {/* closing chip to balance the 8th cell */}
-          <Reveal>
-            <div className="flex h-full items-center justify-center gap-2 rounded-2xl glass-gold p-4 text-center">
-              <Sparkles className="size-4 text-gold-300" />
-              <span className="text-xs font-bold uppercase tracking-wide text-gold-100">
-                Mind + Body
-              </span>
-            </div>
-          </Reveal>
-        </RevealGroup>
+        </div>
       </div>
     </section>
   );

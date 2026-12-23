@@ -8,7 +8,9 @@ import { LeadGateProvider } from "@/components/shared/lead-gate";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { RevealObserver } from "@/components/ui/reveal-observer";
 import { GlowTracker } from "@/components/ui/glow-tracker";
+import { BladeCut } from "@/components/ui/blade-cut";
 import "./globals.css";
+import "./scenes.css";
 
 /**
  * Type system — Bebas Neue + Inter, matching the workshop page's stack.
@@ -228,6 +230,7 @@ export default function RootLayout({
         </MotionProvider>
         <RevealObserver />
         <GlowTracker />
+        <BladeCut />
 
         {/* WarriorCRM — anonymous visitor analytics + lead backup.
             Analytics: page views with traffic source, campaign and device, so

@@ -15,6 +15,9 @@ import strongMind640 from "@/assets/photos/strong-mind-stronger-you-kishore-kuma
 import strongMind960 from "@/assets/photos/strong-mind-stronger-you-kishore-kumar-960.webp";
 import strongMind1280 from "@/assets/photos/strong-mind-stronger-you-kishore-kumar-1280.webp";
 import strongMind1672 from "@/assets/photos/strong-mind-stronger-you-kishore-kumar-1672.webp";
+import cutout420 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-420.webp";
+import cutout640 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-640.webp";
+import cutout900 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-900.webp";
 import type { StaticImageData } from "next/image";
 import { SEO } from "@/lib/seo";
 
@@ -113,6 +116,17 @@ export const PHOTOS = {
     "“Strong Mind. Stronger You.” — Kishore Kumar, sports psychology and martial arts coach, Chennai."
   ),
 } as const satisfies Record<string, Photo>;
+
+/**
+ * The portrait with its studio background removed, so the hero can put words
+ * and objects behind him. A treatment of PHOTOS.portrait, not a fifth photo:
+ * structured data and the image sitemap keep pointing at the original.
+ */
+export const CUTOUT = {
+  ...photo("cutout", [cutout420, cutout640, cutout900], 640, PHOTOS.portrait.alt, PHOTOS.portrait.caption),
+  /** Must match .coach-stage in scenes.css. */
+  sizes: "(min-width: 1024px) min(40vw, 62vh), min(78vw, 42vh)",
+};
 
 export type PhotoId = keyof typeof PHOTOS;
 

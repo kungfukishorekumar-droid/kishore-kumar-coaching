@@ -119,7 +119,7 @@ export default async function TopicPage({ params }: Params) {
               items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: t.name }]}
             />
             <h1
-              className="anim-rise anim-solid mt-5 text-balance font-display text-fluid-2xl font-bold uppercase leading-[1.05]"
+              className="anim-rise anim-solid mt-5 text-balance font-display text-[clamp(3rem,8vw,6.75rem)] uppercase leading-[0.88]"
               style={{ "--d": "60ms" } as React.CSSProperties}
             >
               {t.name}

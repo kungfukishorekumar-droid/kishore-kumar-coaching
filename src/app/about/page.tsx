@@ -24,12 +24,14 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { AuthorityBadge } from "@/components/ui/authority-badge";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { Icon } from "@/components/ui/icon";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { Counter } from "@/components/ui/counter";
+import { StatStrip } from "@/components/ui/stat-strip";
+import { WordRing } from "@/components/ui/word-ring";
+import { Poster } from "@/components/ui/art";
+import { ART_FORMS } from "@/lib/art";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { RailMeta, RailScope } from "@/components/ui/rail";
-import { CREDENTIALS, METHOD, METHOD_KANJI, SITE, STATS } from "@/lib/site";
+import { CREDENTIALS, METHOD, SITE, STATS } from "@/lib/site";
 import { SEO, pageTitle } from "@/lib/seo";
 import { PHOTOS, imageObject } from "@/lib/media";
 import { shareImages } from "@/lib/og-cards";
@@ -216,12 +218,8 @@ export default function AboutPage() {
 
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="order-2 lg:order-1">
-                <span className="eyebrow anim-rise" style={{ "--d": "40ms" } as React.CSSProperties}>
-                  <span aria-hidden="true" className="h-px w-6 bg-gold-400" />
-                  About
-                </span>
                 <h1
-                  className="anim-rise anim-solid mt-4 font-display text-5xl font-bold uppercase leading-[0.98] tracking-tight sm:text-7xl"
+                  className="anim-rise anim-solid font-display text-[clamp(4.5rem,13vw,10rem)] uppercase leading-[0.8]"
                   style={{ "--d": "80ms" } as React.CSSProperties}
                 >
                   Kishore <span className="text-gradient-gold-sheen">Kumar</span>
@@ -275,6 +273,7 @@ export default function AboutPage() {
               >
                 <GlowRing className="left-1/2 top-1/2 size-[116%] -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute left-1/2 top-1/2 -z-10 size-[105%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-400/10 blur-3xl" />
+                <TiltCard max={8} lift={0} glare={false} perspective={1300} className="[container-type:inline-size]">
                 <div className="shine-border relative overflow-hidden rounded-[2rem] border border-white/10 shadow-glow-lg">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -290,10 +289,12 @@ export default function AboutPage() {
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
                 </div>
+                  <WordRing words={["National Medalist", "Sports Psychologist", "Martial Artist"]} className="hero-ring" />
+                </TiltCard>
                 {[
                   { title: "National Wushu Medalist", icon: Medal, pos: "absolute -left-4 top-[12%] xl:-left-12", tint: "gold" },
                   { title: "Kung Fu Black Belt", icon: Flame, pos: "absolute -right-4 top-[40%] xl:-right-10", tint: "electric" },
-                  { title: "State-level Wushu Judge", icon: Scale, pos: "absolute -left-4 bottom-[14%] xl:-left-10", tint: "gold" },
+                  { title: "State-level Wushu Judge", icon: Scale, pos: "absolute -left-4 bottom-[44%] xl:-left-10", tint: "gold" },
                 ].map((b, i) => (
                   <AuthorityBadge
                     key={b.title}
@@ -312,42 +313,25 @@ export default function AboutPage() {
 
         {/* Experience in numbers — the same figures as the homepage strip */}
         <Section spacing="sm" width="wide" className="pb-0 sm:pb-0">
-          <RevealGroup as="ul" className="grid grid-cols-2 gap-3 md:grid-cols-4" stagger={0.06}>
-            {STATS.map((st) => (
-              <Reveal key={st.label} as="li" variant="pop" className="h-full">
-                <div className="glass flex h-full flex-col items-center rounded-2xl px-4 py-6 text-center">
-                  <span className="font-display text-4xl font-bold text-gradient-gold sm:text-5xl">
-                    <Counter to={st.value} suffix={st.suffix} />
-                  </span>
-                  <span className="mt-1.5 text-xs text-foreground/60 sm:text-sm">{st.label}</span>
-                </div>
-              </Reveal>
-            ))}
-          </RevealGroup>
+          <StatStrip />
         </Section>
 
         {/* Credentials */}
         <Section spacing="sm" width="wide">
-          <SectionHeading align="left" eyebrow="On record" title="Credentials" className="mb-8 sm:mb-10" />
-          <RevealGroup as="ul" className="grid grid-cols-2 gap-3 lg:grid-cols-4" stagger={0.05}>
+          <SectionHeading align="left" title="Credentials" className="mb-8 sm:mb-10" />
+          <ul className="lines grid md:grid-cols-2 md:gap-x-14">
             {CREDENTIALS.map((c) => (
-              <Reveal key={c.label} as="li" variant="pop" className="h-full">
-                <div className="hover-lift glow-card flex h-full items-center gap-3 rounded-2xl glass p-4 sm:p-5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold-gradient text-ink shadow-key-gold sm:size-11">
-                    <Icon name={c.icon} className="size-5" />
-                  </span>
-                  <span className="text-sm font-semibold leading-snug text-foreground/90">{c.label}</span>
-                </div>
-              </Reveal>
+              <li key={c.label} className="line-title py-4">
+                {c.label}
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
         </Section>
 
         {/* Method */}
         <Section spacing="sm" width="wide">
           <SectionHeading
             align="left"
-            eyebrow="The framework"
             title={
               <>
                 The <span className="text-gradient-gold">Warrior Mind Method™</span>
@@ -357,19 +341,13 @@ export default function AboutPage() {
             className="mb-8 sm:mb-10"
           />
           <RailScope>
-            <RevealGroup as="ul" className="rail grid gap-3 md:grid-cols-5" stagger={0.06}>
+            <RevealGroup as="ul" className="rail rail--turn grid gap-3 md:grid-cols-5" stagger={0.06}>
               {METHOD.map((m, i) => (
                 <Reveal key={m.tag} as="li" className="h-full">
                   <TiltCard className="h-full" max={8} radiusClassName="rounded-2xl">
                     <div className="glow-card group relative flex h-full flex-col overflow-hidden rounded-2xl glass p-5">
-                      <span
-                        aria-hidden="true"
-                        className="ink-in pointer-events-none absolute -right-1 -top-2 origin-top-right font-display text-6xl text-white/[0.05] transition-colors group-hover:text-gold-400/15"
-                      >
-                        {METHOD_KANJI[m.tag]}
-                      </span>
-                      <span className="font-display text-sm tabular-nums text-gold-300">{`0${i + 1}`}</span>
-                      <h3 className="mt-3 font-display text-2xl font-bold uppercase text-gold-200">{m.tag}</h3>
+                      <Poster form={ART_FORMS[i]} variant={1} className="-mx-5 -mt-5 h-44" sizes="200px" />
+                      <h3 className="mt-4 font-display text-3xl font-bold uppercase text-gold-200">{m.tag}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">{m.desc}</p>
                     </div>
                   </TiltCard>
@@ -387,7 +365,7 @@ export default function AboutPage() {
 
         {/* Elsewhere */}
         <Section spacing="sm" width="wide">
-          <SectionHeading align="left" eyebrow="Elsewhere" title="Find Kishore Kumar online" className="mb-8 sm:mb-10" />
+          <SectionHeading align="left" title="Find Kishore Kumar online" className="mb-8 sm:mb-10" />
           <RevealGroup as="ul" className="grid gap-3 sm:grid-cols-2" stagger={0.05}>
             {[
               { href: SEO.youtube.url, label: "YouTube", sub: "Sports psychology shorts", Icon: Youtube },

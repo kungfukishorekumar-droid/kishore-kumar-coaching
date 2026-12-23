@@ -16,7 +16,7 @@ export function FAQ() {
             <span className="h-px w-6 bg-gold-400" />
             Answers
           </span>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+          <h2 className="mt-4 font-display text-fluid-3xl uppercase">
             Frequently Asked <span className="text-gradient-gold">Questions</span>
           </h2>
         </Reveal>

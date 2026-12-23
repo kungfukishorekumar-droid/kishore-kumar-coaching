@@ -1,28 +1,21 @@
 import {
   MapPin,
-  Swords,
-  Flame,
-  Target,
-  Brain,
-  ShieldCheck,
-  GraduationCap,
   Phone,
   Star,
   ExternalLink,
 } from "lucide-react";
-import { Reveal, RevealGroup } from "@/components/ui/reveal";
-import { FloatingShapes } from "@/components/ui/floating-shapes";
+import { Reveal } from "@/components/ui/reveal";
 import { SEO } from "@/lib/seo";
 import { LeadLink } from "@/components/shared/lead-gate";
 import { SITE } from "@/lib/site";
 
 const localServices = [
-  { icon: Swords, title: "Martial Arts Classes in Chennai" },
-  { icon: Flame, title: "Wushu Coaching in Chennai" },
-  { icon: Target, title: "Athlete Mindset Coaching in Chennai" },
-  { icon: Brain, title: "Sports Psychology Workshops in Chennai" },
-  { icon: ShieldCheck, title: "Confidence & Discipline Training for Students" },
-  { icon: GraduationCap, title: "School & Academy Workshops" },
+  "Martial Arts Classes in Chennai",
+  "Wushu Coaching in Chennai",
+  "Athlete Mindset Coaching in Chennai",
+  "Sports Psychology Workshops in Chennai",
+  "Confidence & Discipline Training for Students",
+  "School & Academy Workshops",
 ];
 
 // A button only appears once its "#" is a real link.
@@ -36,19 +29,10 @@ const directories = [
 export function LocalSEOSection() {
   return (
     <section id="chennai" className="relative overflow-hidden py-24">
-      <FloatingShapes
-        shapes={[
-          { className: "right-[5%] top-[14%]", size: 220, tint: "gold", duration: 15 },
-          { className: "left-[4%] bottom-[10%]", size: 190, tint: "electric", duration: 17, delay: 1 },
-        ]}
-      />
       <div className="container relative">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">
-            <MapPin className="size-4" />
-            Based in Chennai
-          </span>
-          <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <Reveal>
+          <h2 className="font-display text-fluid-3xl uppercase">
             Sports Psychology, Wushu &amp; Martial Arts Coaching in{" "}
             <span className="text-gradient-gold">Chennai</span>
           </h2>
@@ -60,22 +44,14 @@ export function LocalSEOSection() {
           </p>
         </Reveal>
 
-        <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
-          {localServices.map((s) => (
-            <Reveal key={s.title} className="h-full">
-              <div
-                className="hover-lift [--lift:4px] flex h-full items-center gap-3 rounded-2xl glass p-4"
-              >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold-400/12 text-gold-300 ring-1 ring-gold-400/20">
-                  <s.icon className="size-5" />
-                </span>
-                <span className="text-sm font-semibold text-foreground/85">
-                  {s.title}
-                </span>
-              </div>
-            </Reveal>
+        <ul className="lines">
+          {localServices.map((title) => (
+            <li key={title} className="line-title py-4">
+              {title}
+            </li>
           ))}
-        </RevealGroup>
+        </ul>
+        </div>
 
         {/* NAP + directory CTAs */}
         <Reveal delay={0.1}>

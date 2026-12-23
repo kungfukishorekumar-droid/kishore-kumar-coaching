@@ -13,6 +13,8 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { ProgramCard } from "@/components/programs/program-card";
+import { Art } from "@/components/ui/art";
+import { ART_FORMS } from "@/lib/art";
 import { PROGRAMS } from "@/lib/site";
 import { SEO, pageTitle } from "@/lib/seo";
 import { jsonLdString } from "@/lib/utils";
@@ -80,10 +82,10 @@ export default function ProgramsIndex() {
               { className: "right-[8%] top-[14%]", size: 170, tint: "electric", duration: 14, delay: 1 },
             ]}
           />
-          <div className="container relative max-w-4xl text-center">
+          <div className="container relative text-center">
             <Breadcrumbs align="center" items={[{ label: "Home", href: "/" }, { label: "Programs" }]} />
             <h1
-              className="anim-rise anim-solid mt-5 font-display text-4xl font-bold uppercase leading-[1.04] tracking-tight sm:text-6xl"
+              className="anim-rise anim-solid mt-5 font-display text-balance text-[clamp(2.9rem,8vw,6.75rem)] uppercase leading-[0.86]"
               style={{ "--d": "60ms" } as React.CSSProperties}
             >
               Athlete Mindset &amp; Martial Arts
@@ -98,6 +100,17 @@ export default function ProgramsIndex() {
               martial arts coaching for athletes, students, parents, schools and
               academies.
             </p>
+            {/* The five forms on a curved wall, one for each kind of work */}
+            <div aria-hidden className="arc anim-rise mt-8" style={{ "--d": "220ms" } as React.CSSProperties}>
+              {ART_FORMS.map((f, i) => (
+                <span
+                  key={f}
+                  style={{ "--k": i - 2, "--d2": Math.abs(i - 2) } as React.CSSProperties}
+                >
+                  <Art form={f} className="bob" sizes="272px" style={{ animationDelay: `${i * -1.1}s` }} />
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 

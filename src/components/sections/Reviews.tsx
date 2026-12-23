@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { m, AnimatePresence } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -11,8 +11,7 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
-import { RailMeta, RailScope } from "@/components/ui/rail";
-import { TiltCard } from "@/components/ui/tilt-card";
+import { Coverflow } from "@/components/ui/coverflow";
 import { FloatingShapes } from "@/components/ui/floating-shapes";
 import { Button } from "@/components/ui/button";
 import { LeadCta } from "@/components/shared/lead-gate";
@@ -124,11 +123,7 @@ export function Reviews() {
       <div className="container relative">
         {/* Header */}
         <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="eyebrow">
-            <span className="h-px w-6 bg-gold-400" />
-            Social Proof &amp; Reviews
-          </span>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+          <h2 className="font-display text-fluid-3xl uppercase">
             Trusted by Students, Parents &amp;
             <br />
             <span className="text-gradient-gold">Martial Arts Learners in Chennai</span>
@@ -140,20 +135,14 @@ export function Reviews() {
         </Reveal>
 
         {/* Trust-summary cards */}
-        <RevealGroup className="mb-12 grid grid-cols-2 gap-3 lg:grid-cols-4" stagger={0.05}>
+        <dl className="mx-auto mb-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-5 text-center md:grid-cols-4">
           {REVIEW_SUMMARY.map((s) => (
-            <Reveal key={s.label}>
-              <div className="glass flex h-full flex-col items-center justify-center rounded-2xl px-3 py-5 text-center">
-                <div className="font-display text-xl font-bold text-gradient-gold sm:text-2xl">
-                  {s.value}
-                </div>
-                <div className="mt-1 text-xs leading-tight text-foreground/55">
-                  {s.label}
-                </div>
-              </div>
-            </Reveal>
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-foreground/70">{s.label}</dt>
+              <dd className="font-display text-3xl text-gradient-gold">{s.value}</dd>
+            </div>
           ))}
-        </RevealGroup>
+        </dl>
 
         {/* Platform source panels */}
         {/* Only platforms with a real profile link: a "View on Google" button
@@ -215,20 +204,10 @@ export function Reviews() {
         </Reveal>
 
         {/* Review cards */}
-        <RailScope>
-        <m.div layout className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((r) => (
-              <m.div
-                key={`${r.platform}-${r.name}-${r.text.slice(0, 12)}`}
-                layout
-                initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
-              >
-                <TiltCard className="h-full" max={5}>
-                  <figure className="flex h-full flex-col rounded-3xl glass p-6 shine-border">
+        <Coverflow key={tab} label="Reviews">
+          {filtered.map((r) => (
+            <div key={`${r.platform}-${r.name}-${r.text.slice(0, 12)}`}>
+              <figure className="flex h-full flex-col rounded-3xl border border-white/12 bg-[#121218] p-6 sm:p-8">
                     <div className="flex items-center justify-between">
                       <PlatformBadge platform={r.platform} accent={r.accent} />
                       <Quote className="size-6 text-gold-300/50" />
@@ -236,7 +215,7 @@ export function Reviews() {
                     <div className="mt-3">
                       <Stars n={r.rating} />
                     </div>
-                    <blockquote className="mt-3 grow text-sm leading-relaxed text-foreground/80">
+                    <blockquote className="mt-3 grow text-lg leading-relaxed text-foreground/90">
                       &ldquo;{r.text}&rdquo;
                     </blockquote>
                     <figcaption className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
@@ -258,13 +237,9 @@ export function Reviews() {
                       </span>
                     </figcaption>
                   </figure>
-                </TiltCard>
-              </m.div>
-            ))}
-          </AnimatePresence>
-        </m.div>
-        <RailMeta label="Swipe reviews" />
-        </RailScope>
+            </div>
+          ))}
+        </Coverflow>
 
         {/* CTA */}
         <Reveal delay={0.1}>

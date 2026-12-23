@@ -68,7 +68,7 @@ export function Coach() {
                     <span className="h-px w-6 bg-gold-400" />
                     Your Coach
                   </span>
-                  <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[1.04] tracking-tight sm:text-5xl">
+                  <h2 className="mt-4 font-display text-fluid-3xl uppercase">
                     Why Train With
                     <br />
                     <span className="text-gradient-gold drop-shadow-[0_1px_12px_rgba(207,156,58,0.14)]">

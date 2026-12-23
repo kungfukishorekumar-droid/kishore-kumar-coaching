@@ -101,7 +101,7 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-4 text-balance font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl">
+      <h2 className="mt-4 text-balance font-display text-fluid-3xl uppercase">
         {title}
       </h2>
       {lead && (

@@ -31,7 +31,7 @@ export function FinalCTA() {
             <div className="font-display text-3xl text-gradient-gold sm:text-4xl">
               心技体
             </div>
-            <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight sm:text-6xl">
+            <h2 className="mt-4 font-display text-fluid-3xl uppercase">
               Your body trains for performance.
               <br />
               <span className="text-gradient-gold drop-shadow-[0_1px_14px_rgba(207,156,58,0.16)]">

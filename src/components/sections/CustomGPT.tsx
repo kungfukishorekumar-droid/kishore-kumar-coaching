@@ -33,7 +33,7 @@ export function CustomGPT() {
                 <Sparkles className="size-4" />
                 AI-powered support
               </span>
-              <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[1.04] tracking-tight sm:text-5xl">
+              <h2 className="mt-4 font-display text-fluid-3xl uppercase">
                 Ask Kishore's{" "}
                 <span className="text-gradient-electric">Athlete Mindset GPT</span>
               </h2>

@@ -103,7 +103,7 @@ export default function BlogIndex() {
             <Breadcrumbs align="center" items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
 
             <h1
-              className="anim-rise anim-solid mt-5 text-balance font-display text-fluid-3xl font-bold uppercase leading-[1.02]"
+              className="anim-rise anim-solid mt-5 text-balance font-display text-[clamp(3.2rem,9.5vw,8rem)] uppercase leading-[0.86]"
               style={{ "--d": "60ms" } as React.CSSProperties}
             >
               Sports Psychology &amp;{" "}

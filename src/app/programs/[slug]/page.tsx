@@ -15,22 +15,12 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { RailMeta, RailScope } from "@/components/ui/rail";
 import { FormObject } from "@/components/three/forms-stage";
-import type { FormName } from "@/components/three/forms";
 import { ProgramCard } from "@/components/programs/program-card";
 import { FAQS, PROGRAMS, getProgram, SITE } from "@/lib/site";
 import { SEO, pageTitle } from "@/lib/seo";
+import { PROGRAM_FORM } from "@/lib/art";
 import { authorRef, publisherRef } from "@/lib/schema";
 import { jsonLdString } from "@/lib/utils";
-
-/** Which of the Five Forms stands for each program, chosen from its focus line. */
-const PROGRAM_FORM: Record<string, FormName> = {
-  "1-day-athlete-mindset-workshop": "fight",
-  "3-day-warrior-mind-workshop": "focus",
-  "7-day-athlete-mindset-challenge": "forge",
-  "21-day-warrior-mind-transformation": "fire",
-  "personal-coaching": "flow",
-  "school-academy-workshop": "forge",
-};
 
 export function generateStaticParams() {
   return PROGRAMS.map((p) => ({ slug: p.slug }));
@@ -192,7 +182,7 @@ export default async function ProgramPage({ params }: Params) {
             </span>
 
             <h1
-              className="anim-rise anim-solid mt-4 font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-balance sm:text-6xl"
+              className="anim-rise anim-solid mt-4 font-display text-[clamp(3rem,7vw,6rem)] uppercase leading-[0.88] text-balance"
               style={{ "--d": "60ms" } as React.CSSProperties}
             >
               {program.name}

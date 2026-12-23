@@ -1,50 +1,56 @@
-import { Reveal, RevealGroup } from "@/components/ui/reveal";
-import { RailMeta, RailScope } from "@/components/ui/rail";
-import { Section, SectionHeading } from "@/components/ui/section";
-import { TiltCard } from "@/components/ui/tilt-card";
-import { Icon } from "@/components/ui/icon";
+import { Reveal } from "@/components/ui/reveal";
 import { PROBLEMS } from "@/lib/site";
 
+/** Where each thought comes from, in vw / vh off centre. Fixed, not random. */
+const FROM = [
+  [-34, -22], [30, 18], [-26, 26], [36, -20], [0, 34],
+  [-38, 6], [28, 28], [-20, -32], [38, 4], [0, -30],
+];
+
+/**
+ * The Noise — scrolling flies you through the thoughts that cost matches.
+ *
+ * An ordinary list. Where the browser has scroll-driven animation, the list is
+ * pinned and each item comes out of the distance and passes the viewer
+ * (.noise-* in scenes.css); elsewhere, and with reduced motion, it reads down
+ * the page as normal.
+ */
 export function Problems() {
   return (
-    <Section id="problems">
-      <SectionHeading
-        eyebrow="The real opponent"
-        title={
-          <>
-            Talent isn&apos;t the problem.
-            <br />
+    <section id="problems" className="relative pt-24">
+      <div className="container">
+        <Reveal className="mb-6">
+          <h2 className="slab-title">
+            Talent isn&apos;t the problem. <br />
             <span className="text-gradient-gold">The mind is untrained.</span>
-          </>
-        }
-        lead="Sound familiar? These are the silent performance killers we train away — for athletes, students and young competitors."
-      />
-
-      <RailScope>
-      <RevealGroup className="rail grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
-        {PROBLEMS.map((p) => (
-          <Reveal key={p.title} className="h-full">
-            <TiltCard className="h-full" radiusClassName="rounded-2xl">
-              <div className="group card-interactive relative flex h-full gap-4 overflow-hidden rounded-2xl glass p-5 hover:border-gold-400/25">
-                <div className="pointer-events-none absolute -right-10 -top-10 size-28 rounded-full bg-gold-400/0 blur-2xl transition-all duration-500 group-hover:bg-gold-400/15" />
-                <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-500/10 text-red-300/90 ring-1 ring-red-500/20">
-                  <Icon name={p.icon} className="size-5" />
-                </div>
-                <div className="relative">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground/60">
-                    {p.desc}
-                  </p>
-                </div>
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </RevealGroup>
-      <RailMeta label="Swipe" />
-      </RailScope>
-    </Section>
+          </h2>
+          <p className="mt-5 max-w-[52ch] text-pretty text-lg text-foreground/75">
+            Sound familiar? These are the silent performance killers we train
+            away — for athletes, students and young competitors.
+          </p>
+        </Reveal>
+      </div>
+      <div className="noise-track" style={{ "--n": PROBLEMS.length } as React.CSSProperties}>
+        <div className="noise-stage">
+          <div aria-hidden className="noise-frames">
+            {Array.from({ length: 22 }, (_, j) => (
+              <i key={j} style={{ "--j": j } as React.CSSProperties} />
+            ))}
+          </div>
+          <ul className="noise-list container">
+            {PROBLEMS.map((p, i) => (
+              <li
+                key={p.title}
+                style={{ "--i": i, "--x": FROM[i % 10][0], "--y": FROM[i % 10][1] } as React.CSSProperties}
+              >
+                <h3 className="noise-title">{p.title}</h3>
+                <p className="mt-3 max-w-[17.5rem] text-pretty text-foreground/80 sm:max-w-md sm:text-lg">{p.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <span aria-hidden className="noise-end" />
+        </div>
+      </div>
+    </section>
   );
 }
