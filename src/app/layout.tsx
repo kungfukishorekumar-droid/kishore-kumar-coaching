@@ -1,7 +1,7 @@
 import { shareImages } from "@/lib/og-cards";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Bebas_Neue, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { SEO } from "@/lib/seo";
 import { buildCsp, CRM_INBOX_HOST } from "@/lib/csp.mjs";
 import { LeadGateProvider } from "@/components/shared/lead-gate";
@@ -29,24 +29,60 @@ import "./scenes.css";
  *                        cover the counters and countdown, which is why no
  *                        separate mono face is loaded.
  *
- * Both come through next/font, so they're self-hosted — no CDN request and no
- * CSP exception needed — and swap without invisible text.
+ * The files live in src/assets/fonts, NOT next/font/google. That downloads from
+ * Google twice per build (server and client bundles), and on 24 Dec 2026 the two
+ * downloads differed: the HTML asked for one generated class, the CSS defined
+ * another, and all body text on the live site fell back to Times.
+ *
+ * Each face is Google's own latin and latin-ext split. The ext file (₹ and
+ * accented letters) downloads only on pages that use it; globals.css joins the
+ * pairs into --font-body and --font-display.
  */
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-display",
+const bebasNeue = localFont({
+  src: "../assets/fonts/bebas-neue-latin.woff2",
+  weight: "400",
+  variable: "--font-display-latin",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  // 800 was shipped but never rendered — headings use Bebas Neue, so no body
-  // text is ever extra-bold. Dropping it removes a font file from the critical
-  // path, which is the cheapest FCP/LCP win available.
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+const bebasNeueExt = localFont({
+  src: "../assets/fonts/bebas-neue-latin-ext.woff2",
+  weight: "400",
+  variable: "--font-display-ext",
   display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
+});
+
+// Variable font: one file covers every weight used (400–700).
+const inter = localFont({
+  src: "../assets/fonts/inter-latin.woff2",
+  weight: "400 700",
+  variable: "--font-body-latin",
+  display: "swap",
+});
+
+const interExt = localFont({
+  src: "../assets/fonts/inter-latin-ext.woff2",
+  weight: "400 700",
+  variable: "--font-body-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
 });
 
 // Single source of truth (env-driven) — see resolveSiteUrl() in lib/seo.ts.
@@ -185,7 +221,7 @@ export default function RootLayout({
     <html
       suppressHydrationWarning
       lang="en-IN"
-      className={`dark ${bebasNeue.variable} ${inter.variable}`}
+      className={`dark ${bebasNeue.variable} ${bebasNeueExt.variable} ${interExt.variable} ${inter.variable}`}
     >
       <head>
         {/* CSP in the document itself. Hostinger's Force-HTTPS layer replaces

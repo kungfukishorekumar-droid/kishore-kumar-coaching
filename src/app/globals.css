@@ -4,6 +4,10 @@
 
 @layer base {
   :root {
+    /* Latin and extended halves of each face, declared in layout.tsx. The ext
+       half has a unicode-range, so it is asked only for what it covers. */
+    --font-body: var(--font-body-ext), var(--font-body-latin);
+    --font-display: var(--font-display-ext), var(--font-display-latin);
     --radius: 0.9rem;
     --background: 240 6% 4%;
     --foreground: 40 30% 96%;
