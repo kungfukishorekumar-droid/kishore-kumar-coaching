@@ -11,8 +11,8 @@ import { AmbientBackground } from "@/components/ui/ambient-background";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { KineticBand } from "@/components/ui/kinetic-band";
 import { SectionDivider } from "@/components/ui/section-divider";
+import { CoachStagePreload } from "@/components/ui/coach-stage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CUTOUT } from "@/lib/media";
 
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
@@ -36,18 +36,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-ink text-foreground">
-      {/* Start the LCP portrait downloading before the Hero component parses.
-          Next hoists this to <head>. */}
-      {/* eslint-disable-next-line @next/next/no-head-element */}
-      <link
-        rel="preload"
-        as="image"
-        href={CUTOUT.src}
-        imageSrcSet={CUTOUT.srcSet}
-        imageSizes={CUTOUT.sizes}
-        fetchPriority="high"
-      />
-      <JsonLd />
+      <CoachStagePreload />
       <AmbientBackground />
       <ScrollProgress />
       <Navbar />
@@ -95,6 +84,8 @@ export default function Home() {
       <Footer />
       <FloatingCTA />
       <BackToTop />
+      {/* Last: 17KB that nothing on screen needs should not come before the hero. */}
+      <JsonLd />
     </div>
   );
 }

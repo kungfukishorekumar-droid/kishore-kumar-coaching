@@ -18,6 +18,9 @@ import strongMind1672 from "@/assets/photos/strong-mind-stronger-you-kishore-kum
 import cutout420 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-420.webp";
 import cutout640 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-640.webp";
 import cutout900 from "@/assets/photos/kishore-kumar-mindset-coach-cutout-900.webp";
+import cutout420a from "@/assets/photos/kishore-kumar-mindset-coach-cutout-420.avif";
+import cutout640a from "@/assets/photos/kishore-kumar-mindset-coach-cutout-640.avif";
+import cutout900a from "@/assets/photos/kishore-kumar-mindset-coach-cutout-900.avif";
 import type { StaticImageData } from "next/image";
 import { SEO } from "@/lib/seo";
 
@@ -65,6 +68,8 @@ export type Photo = {
   caption: string;
 };
 
+const srcSetOf = (variants: StaticImageData[]) => variants.map((v) => `${v.src} ${v.width}w`).join(", ");
+
 function photo(
   id: string,
   variants: StaticImageData[],
@@ -77,7 +82,7 @@ function photo(
   return {
     id,
     src: fallback.src,
-    srcSet: variants.map((v) => `${v.src} ${v.width}w`).join(", "),
+    srcSet: srcSetOf(variants),
     full: { src: full.src, width: full.width, height: full.height },
     width: full.width,
     height: full.height,
@@ -124,8 +129,10 @@ export const PHOTOS = {
  */
 export const CUTOUT = {
   ...photo("cutout", [cutout420, cutout640, cutout900], 640, PHOTOS.portrait.alt, PHOTOS.portrait.caption),
+  /** Under half the bytes of the WebP. scripts/generate-avif.mjs */
+  avif: srcSetOf([cutout420a, cutout640a, cutout900a]),
   /** Must match .coach-stage in scenes.css. */
-  sizes: "(min-width: 1024px) min(40vw, 62vh), min(78vw, 42vh)",
+  sizes: "(min-width: 1024px) min(40vw, 62vh), min(74vw, 40vh)",
 };
 
 export type PhotoId = keyof typeof PHOTOS;

@@ -28,6 +28,51 @@ import fight2s from "@/assets/art/fight-2-320.webp";
 import fight2l from "@/assets/art/fight-2-720.webp";
 import fight3s from "@/assets/art/fight-3-320.webp";
 import fight3l from "@/assets/art/fight-3-720.webp";
+import focus1320 from "@/assets/art/focus-1-320.avif";
+import focus1480 from "@/assets/art/focus-1-480.avif";
+import focus1720 from "@/assets/art/focus-1-720.avif";
+import focus2320 from "@/assets/art/focus-2-320.avif";
+import focus2480 from "@/assets/art/focus-2-480.avif";
+import focus2720 from "@/assets/art/focus-2-720.avif";
+import focus3320 from "@/assets/art/focus-3-320.avif";
+import focus3480 from "@/assets/art/focus-3-480.avif";
+import focus3720 from "@/assets/art/focus-3-720.avif";
+import fire1320 from "@/assets/art/fire-1-320.avif";
+import fire1480 from "@/assets/art/fire-1-480.avif";
+import fire1720 from "@/assets/art/fire-1-720.avif";
+import fire2320 from "@/assets/art/fire-2-320.avif";
+import fire2480 from "@/assets/art/fire-2-480.avif";
+import fire2720 from "@/assets/art/fire-2-720.avif";
+import fire3320 from "@/assets/art/fire-3-320.avif";
+import fire3480 from "@/assets/art/fire-3-480.avif";
+import fire3720 from "@/assets/art/fire-3-720.avif";
+import flow1320 from "@/assets/art/flow-1-320.avif";
+import flow1480 from "@/assets/art/flow-1-480.avif";
+import flow1720 from "@/assets/art/flow-1-720.avif";
+import flow2320 from "@/assets/art/flow-2-320.avif";
+import flow2480 from "@/assets/art/flow-2-480.avif";
+import flow2720 from "@/assets/art/flow-2-720.avif";
+import flow3320 from "@/assets/art/flow-3-320.avif";
+import flow3480 from "@/assets/art/flow-3-480.avif";
+import flow3720 from "@/assets/art/flow-3-720.avif";
+import forge1320 from "@/assets/art/forge-1-320.avif";
+import forge1480 from "@/assets/art/forge-1-480.avif";
+import forge1720 from "@/assets/art/forge-1-720.avif";
+import forge2320 from "@/assets/art/forge-2-320.avif";
+import forge2480 from "@/assets/art/forge-2-480.avif";
+import forge2720 from "@/assets/art/forge-2-720.avif";
+import forge3320 from "@/assets/art/forge-3-320.avif";
+import forge3480 from "@/assets/art/forge-3-480.avif";
+import forge3720 from "@/assets/art/forge-3-720.avif";
+import fight1320 from "@/assets/art/fight-1-320.avif";
+import fight1480 from "@/assets/art/fight-1-480.avif";
+import fight1720 from "@/assets/art/fight-1-720.avif";
+import fight2320 from "@/assets/art/fight-2-320.avif";
+import fight2480 from "@/assets/art/fight-2-480.avif";
+import fight2720 from "@/assets/art/fight-2-720.avif";
+import fight3320 from "@/assets/art/fight-3-320.avif";
+import fight3480 from "@/assets/art/fight-3-480.avif";
+import fight3720 from "@/assets/art/fight-3-720.avif";
 import type { StaticImageData } from "next/image";
 
 /**
@@ -42,17 +87,41 @@ import type { StaticImageData } from "next/image";
 export type ArtForm = "focus" | "fire" | "flow" | "forge" | "fight";
 export type ArtVariant = 0 | 1 | 2;
 
-const pic = (s: StaticImageData, l: StaticImageData) => ({
+const srcSet = (...v: StaticImageData[]) => v.map((i) => `${i.src} ${i.width}w`).join(", ");
+
+const pic = (s: StaticImageData, l: StaticImageData, ...avif: StaticImageData[]) => ({
   src: l.src,
-  srcSet: `${s.src} 320w, ${l.src} 720w`,
+  srcSet: srcSet(s, l),
+  /** Under half the bytes, for browsers that take it. scripts/generate-avif.mjs */
+  avif: srcSet(...avif),
 });
 
 export const ART: Record<ArtForm, ReturnType<typeof pic>[]> = {
-  focus: [pic(focus1s, focus1l), pic(focus2s, focus2l), pic(focus3s, focus3l)],
-  fire: [pic(fire1s, fire1l), pic(fire2s, fire2l), pic(fire3s, fire3l)],
-  flow: [pic(flow1s, flow1l), pic(flow2s, flow2l), pic(flow3s, flow3l)],
-  forge: [pic(forge1s, forge1l), pic(forge2s, forge2l), pic(forge3s, forge3l)],
-  fight: [pic(fight1s, fight1l), pic(fight2s, fight2l), pic(fight3s, fight3l)],
+  focus: [
+    pic(focus1s, focus1l, focus1320, focus1480, focus1720),
+    pic(focus2s, focus2l, focus2320, focus2480, focus2720),
+    pic(focus3s, focus3l, focus3320, focus3480, focus3720),
+  ],
+  fire: [
+    pic(fire1s, fire1l, fire1320, fire1480, fire1720),
+    pic(fire2s, fire2l, fire2320, fire2480, fire2720),
+    pic(fire3s, fire3l, fire3320, fire3480, fire3720),
+  ],
+  flow: [
+    pic(flow1s, flow1l, flow1320, flow1480, flow1720),
+    pic(flow2s, flow2l, flow2320, flow2480, flow2720),
+    pic(flow3s, flow3l, flow3320, flow3480, flow3720),
+  ],
+  forge: [
+    pic(forge1s, forge1l, forge1320, forge1480, forge1720),
+    pic(forge2s, forge2l, forge2320, forge2480, forge2720),
+    pic(forge3s, forge3l, forge3320, forge3480, forge3720),
+  ],
+  fight: [
+    pic(fight1s, fight1l, fight1320, fight1480, fight1720),
+    pic(fight2s, fight2l, fight2320, fight2480, fight2720),
+    pic(fight3s, fight3l, fight3320, fight3480, fight3720),
+  ],
 };
 
 export const ART_FORMS: ArtForm[] = ["focus", "fire", "flow", "forge", "fight"];

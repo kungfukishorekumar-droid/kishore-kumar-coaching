@@ -107,7 +107,7 @@ export default function ProgramsIndex() {
                   key={f}
                   style={{ "--k": i - 2, "--d2": Math.abs(i - 2) } as React.CSSProperties}
                 >
-                  <Art form={f} className="bob" sizes="272px" style={{ animationDelay: `${i * -1.1}s` }} />
+                  <Art form={f} className="bob" sizes="(min-width: 1024px) 272px, 27vw" priority style={{ animationDelay: `${i * -1.1}s` }} />
                 </span>
               ))}
             </div>
@@ -117,9 +117,9 @@ export default function ProgramsIndex() {
         <section className="relative pb-20">
           <div className="container max-w-6xl">
             <RevealGroup className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3" stagger={0.06}>
-              {PROGRAMS.map((p) => (
+              {PROGRAMS.map((p, i) => (
                 <Reveal key={p.slug} className="h-full">
-                  <ProgramCard program={p} />
+                  <ProgramCard program={p} priority={i === 0} />
                 </Reveal>
               ))}
             </RevealGroup>

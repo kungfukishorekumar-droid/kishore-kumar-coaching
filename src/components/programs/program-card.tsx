@@ -18,10 +18,13 @@ export function ProgramCard({
   program: p,
   variant = "full",
   headingLevel = "h2",
+  priority,
 }: {
   program: Program;
   variant?: "full" | "compact";
   headingLevel?: "h2" | "h3";
+  /** The first card peeks onto a phone's first screen. */
+  priority?: boolean;
 }) {
   const Heading = headingLevel;
   const full = variant === "full";
@@ -75,7 +78,7 @@ export function ProgramCard({
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </Link>
-      <StandingArt form={form} className={full ? "h-56" : "h-44"} />
+      <StandingArt form={form} className={full ? "h-56" : "h-44"} priority={priority} />
     </TiltCard>
   );
 }

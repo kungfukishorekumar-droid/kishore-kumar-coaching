@@ -164,8 +164,8 @@ export default function BlogIndex() {
                       className="h-full min-h-52 w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       width={lead.photo?.width ?? 1672}
                       height={lead.photo?.height ?? 941}
-                      loading="eager"
-                      fetchPriority="high"
+                      // Below the fold on phones: eager, it competed with the headline's font.
+                      loading="lazy"
                       decoding="async"
                     />
                   </div>
